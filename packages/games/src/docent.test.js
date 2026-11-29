@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {artifacts, finale} from './docent/bank.js';
 import {research, evidenceMatches} from './docent/research.js';
+import {workshopBuilds, guardParts, paintCodes} from './docent/make.js';
 import {detailPhotos} from './docent/media.js';
 import {blank, recover, same} from './docent/engine.js';
 
@@ -65,4 +66,18 @@ test('open-license images have named source, license and compact WebP assets', (
     assert.equal(bytes.subarray(8,12).toString(),'WEBP');
     assert.ok(bytes.length<300_000);
   }
+});
+
+test('all ten artifacts have distinct hands-on tasks; pieces and color targets are complete',()=>{
+  const built=Object.keys(workshopBuilds).map(Number);
+  assert.deepEqual([...built,5,7].sort((a,b)=>a-b),artifacts.map((_,i)=>i));
+  for(const w of Object.values(workshopBuilds)){
+    assert.equal(w.slots.length,w.parts.length);
+    assert.deepEqual([...w.sequence].sort(),w.parts.map((_,i)=>i));
+    assert.equal(new Set(w.slots.map(x=>x.name)).size,w.slots.length);
+    assert.ok(w.result&&w.intro);
+  }
+  assert.equal(guardParts.length,6);
+  assert.equal(new Set(guardParts.map(x=>x.key)).size,6);
+  assert.ok(guardParts.every(x=>x.colors.every(color=>/^#[0-9a-f]{6}$/.test(paintCodes[color]))));
 });

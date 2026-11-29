@@ -1,5 +1,7 @@
 <script>
   import Button from '@yoyo/ui/button';
+  import DocentGuard from './DocentGuard.svelte';
+  import DocentBuild from './DocentBuild.svelte';
   let { item, index } = $props();
   const tabs = ['读历史档案','做工艺实验','追踪文物行程'];
   const locations = ['出土、发现或烧造','长期收藏','这次借展'];
@@ -77,6 +79,7 @@
       </section>
     {/if}
     {#if index===5}
+      <DocentGuard />
       <section class="special" aria-label="武士石刻修复师工作台">
         <h3>修复师工作台：石头为何会有颜色？</h3>
         <p>从外观看到的线索开始。点开不同层，分清石料、凿出的形、涂上的颜色。</p>
@@ -90,6 +93,7 @@
         <Button href="https://www.chnmuseum.cn/portals/0/web/zt/202407hshtg/" target="_blank" rel="noreferrer" variant="outline">查看馆方两像资料</Button>
       </section>
     {/if}
+    {#if index!==5 && index!==7}<DocentBuild {index}/>{/if}
     <h3>换一个条件试试</h3>
     <div class="switches">{#each item.lab as choice,i}<Button variant="outline" aria-pressed={lab===i} onclick={()=>lab=i}>{choice}</Button>{/each}</div>
     {#if lab>=0}<p class="result" role="status">{item.results[lab]}</p>{/if}

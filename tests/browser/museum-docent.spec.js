@@ -93,3 +93,38 @@ test('all ten exhibit photos load; seven mixed finale challenges are playable',a
   await expect(page.getByRole('heading',{name:'跨展柜挑战完成'})).toBeVisible();
   await expect(page.getByText(/完成 7 \/ 7 道/)).toBeVisible();
 });
+
+test('reassembles and colors the stone warrior; the vessel and crown have their own designs',async({page,isMobile},info)=>{
+  test.setTimeout(70_000);
+  await go(page,5,isMobile);
+  await press(button(page,'做工艺实验'),isMobile);
+  const assemble=button(page,'拼好了，开始上色');
+  await expect(assemble).toBeDisabled();
+  await press(button(page,'长剑'),isMobile);
+  await press(button(page,'装到头部'),isMobile);
+  await expect(page.getByRole('status')).toContainText('还没对上');
+  const guard=[['凤鸟饰','头颈上方'],['头盔','头部'],['铠甲和裙甲','肩胸与腿部'],['长剑','双手下方'],['靴子','腿下、动物上方'],['卧牛','脚下底座']];
+  for(const [name, place] of guard){
+    await press(button(page,name),isMobile);
+    await press(button(page,'装到'+place),isMobile);
+  }
+  await press(assemble,isMobile);
+  await press(button(page,'铠甲和裙甲'),isMobile);
+  await press(button(page,'试涂土红'),isMobile);
+  await expect(page.getByTestId('paint-armor').locator('path').first()).toHaveAttribute('fill','#ad503e');
+  await expect(page.getByRole('status')).toContainText('不是检测结果');
+  await page.screenshot({path:info.outputPath('museum-warrior-paint.png'),fullPage:true});
+  await go(page,4,isMobile);
+  await press(button(page,'做工艺实验'),isMobile);
+  for(const [name, place] of [['带盖加液口','背部'],['中空肚子','腹部'],['细管「流」','嘴的右侧']]){
+    await press(button(page,name),isMobile);await press(button(page,'放到'+place),isMobile);
+  }
+  await press(button(page,'模拟倒液'),isMobile);
+  await expect(page.getByRole('status')).toContainText('背口 → 空腹');
+  await go(page,8,isMobile);
+  await press(button(page,'做工艺实验'),isMobile);
+  for(const [name,place] of [['红色示意宝石','右侧上排'],['蓝色示意宝石','右侧下排'],['固定金簪','冠与头发的连接处']]){
+    await press(button(page,name),isMobile);await press(button(page,'放到'+place),isMobile);
+  }
+  await expect(page.getByText(/对称是视觉安排/)).toBeVisible();
+});

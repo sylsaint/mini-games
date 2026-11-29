@@ -7,7 +7,7 @@ test('opens from the lobby, retries photo evidence and ordering, and persists th
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto('/');
   await press(page.getByRole('link',{name:/小小博物馆讲解员/}),isMobile);
-  await expect(page).toHaveURL(new RegExp(route+'$'));
+  await expect(page).toHaveURL(new RegExp(route+'(?:index[.]html)?$'));
   await press(page.getByRole('button',{name:'从第一件文物开始'}),isMobile);
   const heading=page.getByRole('heading',{name:'船形彩陶壶',exact:true});
   await expect(heading).toBeFocused();

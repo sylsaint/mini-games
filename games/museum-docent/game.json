@@ -1,10 +1,13 @@
 {
   "id": "museum-docent",
-  "name": "小小博物馆讲解员",
-  "description": "走进前海博物馆，给十件国宝找线索、读铭文、排工序，开一场自己的讲解。",
+  "name": "国宝修复局 · 熄灯之后",
+  "description": "十张夜间委托：拖拽复位、引线、刷描，亲手把前海展柜里的文物修复模型拼好。",
   "entry": "index.html",
   "cover": "cover.svg",
   "published": true,
-  "tags": ["文物探秘", "亲子讲解"],
+  "tags": [
+    "Canvas 修复",
+    "博物馆探秘"
+  ],
   "order": 3
 }

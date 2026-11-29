@@ -1,111 +1,57 @@
 import { test, expect } from '@playwright/test';
-import { commissions } from '../../packages/games/src/docent-canvas/levels.js';
-import { layout,W,H } from '../../packages/games/src/docent-canvas/play.js';
-const path='/games/museum-docent/';
-const btn=(p,n)=>p.getByRole('button',{name:n,exact:true});
-const tap=(n,touch)=>touch?n.tap():n.click();
-const cnv=p=>p.getByTestId('museum-canvas');
-const bench=p=>p.locator('.bench');
+const route = '/games/museum-docent/';
+const press = async (loc,touch) => touch ? loc.tap() : loc.click();
 
-async function drag(page,logical,touch){
-  const canvas=cnv(page);
-  await canvas.scrollIntoViewIfNeeded();
-  const box=await canvas.boundingBox();
-  const pts=logical.map(([x,y])=>[box.x+box.width*x/W,box.y+box.height*y/H]);
-  if(!touch){
-    const [[x,y],...rest]=pts;
-    await page.mouse.move(x,y);await page.mouse.down();
-    for(const [x1,y1] of rest)await page.mouse.move(x1,y1,{steps:5});
-    await page.mouse.up();
-  }else{
-    // Playwright exposes tap but not cross-engine finger drag, replay touch PointerEvents.
-    await canvas.evaluate((el,points)=>{
-      points.forEach(([clientX,clientY],i)=>{
-        el.dispatchEvent(new PointerEvent(i?'pointermove':'pointerdown',{pointerId:13,pointerType:'touch',isPrimary:true,button:0,buttons:1,bubbles:true,cancelable:true,clientX,clientY}));
-      });
-      const [clientX,clientY]=points.at(-1);
-      el.dispatchEvent(new PointerEvent('pointerup',{pointerId:13,pointerType:'touch',isPrimary:true,button:0,buttons:0,bubbles:true,cancelable:true,clientX,clientY}));
-    },pts);
-  }
-}
-
-async function finishStep(page,step,touch){
-  if(step.type==='trace')await drag(page,step.points,touch);
-  else if(step.type==='assemble'){
-    for(const t of layout(step.parts)){
-      const p=step.parts[t.idx];
-      await drag(page,[t.at,[p.x,p.y]],touch);
-    }
-  }else{
-    for(const z of step.zones){
-      for(const n of [.19,.5,.8]){
-        if(await bench(page).getAttribute('data-done')==='true')break;
-        await drag(page,[[z.x+3,z.y+z.h*n],[z.x+z.w-3,z.y+z.h*n]],touch);
-      }
-    }
-  }
-  await expect(bench(page)).toHaveAttribute('data-done','true');
-}
-
-test('enters from the lobby; a real dragged rope is required and archives are unlocked after play',async({page,isMobile},info)=>{
+test('opens from the lobby, retries photo evidence and ordering, and persists the stamp', async ({page, isMobile}, info) => {
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto('/');
-  await tap(page.getByRole('link',{name:/国宝修复局/}),isMobile);
-  await expect(page).toHaveURL(new RegExp(path+'(?:index[.]html)?$'));
-  await tap(btn(page,'开始夜班'),isMobile);
-  const step=commissions[0].steps[0];
-  await expect(cnv(page)).toBeVisible();
-  await expect(page.getByText('翻开馆藏档案',{exact:false})).toHaveCount(0);
-  await drag(page,[step.points.at(-1),step.points.at(-1)],isMobile);
-  await expect(bench(page)).toHaveAttribute('data-count','0');
-  expect(await cnv(page).evaluate(c=>{const p=c.getContext('2d').getImageData(40,40,1,1).data;return p[3]===255&&p[1]>0;})).toBe(true);
-  await page.screenshot({path:info.outputPath('museum-canvas-rope.png'),fullPage:true});
-  await finishStep(page,step,isMobile);
-  await tap(btn(page,'送回展柜'),isMobile);
-  await expect(page.getByTestId('canvas-clear-count')).toHaveText('1 / 10 件归展');
-  await expect(page.getByText('中国国家博物馆 · 北京',{exact:true})).toBeVisible();
-  await page.getByText('翻开馆藏档案：人物、工艺和高清图',{exact:true}).click();
-  await expect(page.getByText(/北首岭遗址的考古人员/)).toBeVisible();
+  await press(page.getByRole('link',{name:/小小博物馆讲解员/}),isMobile);
+  await expect(page).toHaveURL(new RegExp(route+'(?:index[.]html)?$'));
+  await press(page.getByRole('button',{name:'从第一件文物开始'}),isMobile);
+  const heading=page.getByRole('heading',{name:'船形彩陶壶',exact:true});
+  await expect(heading).toBeFocused();
+  await expect.poll(()=>page.locator('.picture img').evaluate(i=>i.complete && i.naturalWidth>0)).toBe(true);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  await press(page.getByRole('button',{name:'线索 A',exact:true}),isMobile);
+  await expect(page.getByRole('button',{name:'进入文物挑战'})).toBeDisabled();
+  await press(page.getByRole('button',{name:'线索 B',exact:true}),isMobile);
+  await expect(page.getByRole('status')).toContainText('小圆孔');
+  await page.screenshot({path:info.outputPath('museum-photo-clue.png'),fullPage:true});
+  await press(page.getByRole('button',{name:'进入文物挑战'}),isMobile);
+  const opts=page.locator('.option');
+  for(const i of [0,1,2])await press(opts.nth(i),isMobile);
+  await press(page.getByRole('button',{name:'核对线索'}),isMobile);
+  await expect(page.getByRole('status')).toContainText('可以再试');
+  await press(page.getByRole('button',{name:'清空选择'}),isMobile);
+  for(const i of [1,2,0])await press(opts.nth(i),isMobile);
+  await press(page.getByRole('button',{name:'核对线索'}),isMobile);
+  await press(page.getByRole('button',{name:'解锁 30 秒讲解卡'}),isMobile);
+  await expect(page.getByRole('heading',{name:'30 秒，我来讲'})).toBeVisible();
+  await expect(page.getByText(/能穿绳携带/)).toBeVisible();
+  await expect(page.getByTestId('stamp-count')).toHaveText('1 / 10 枚讲解章');
   await page.reload();
-  await expect(page.getByTestId('canvas-clear-count')).toHaveText('1 / 10 件归展');
+  await expect(page.getByTestId('stamp-count')).toHaveText('1 / 10 枚讲解章');
+  await press(page.getByRole('button',{name:'继续探馆'}),isMobile);
+  await expect(page.getByRole('heading',{name:'良渚玉琮'})).toBeVisible();
   expect(errors).toEqual([]);
 });
 
-test('wrong warrior placement rebounds; then drag all six parts and brush with a selected pigment',async({page,isMobile},info)=>{
+test('all ten exhibit photos load; cross-case challenge works without locking the child out',async({page,isMobile})=>{
   test.setTimeout(70_000);
-  await page.goto(path);
-  await tap(page.locator('.mission').nth(5),isMobile);
-  const [assemble,brush]=commissions[5].steps;
-  const first=layout(assemble.parts)[0];
-  await drag(page,[first.at,[51,66]],isMobile);
-  await expect(bench(page)).toHaveAttribute('data-count','0');
-  await expect(page.getByRole('status')).toContainText('弹回');
-  await finishStep(page,assemble,isMobile);
-  await tap(btn(page,'下一道工序'),isMobile);
-  await tap(btn(page,'选青蓝'),isMobile);
-  await expect(btn(page,'选青蓝')).toHaveAttribute('aria-pressed','true');
-  await finishStep(page,brush,isMobile);
-  await page.screenshot({path:info.outputPath('museum-canvas-warrior.png'),fullPage:true});
-  await tap(btn(page,'送回展柜'),isMobile);
-  await expect(page.getByRole('heading',{name:'彩绘浮雕武士石刻'})).toBeVisible();
-  await expect(page.getByText(/不等于刻的人就是王处直/)).toBeVisible();
-});
-
-test('each of the ten commissions has a playable sequence and a museum archive',async({page,isMobile})=>{
-  test.setTimeout(120_000);
-  await page.goto(path);
-  await expect(page.locator('.mission')).toHaveCount(10);
-  for(const [i,commission] of commissions.entries()){
-    await tap(page.locator('.mission').nth(i),isMobile);
-    for(const [n,step] of commission.steps.entries()){
-      await finishStep(page,step,isMobile);
-      await tap(btn(page,n===commission.steps.length-1?'送回展柜':'下一道工序'),isMobile);
-    }
-    await expect.poll(()=>page.locator('.display img').evaluate(i=>i.complete&&i.naturalWidth>0)).toBe(true);
-    await expect(page.getByTestId('canvas-clear-count')).toHaveText(i+1+' / 10 件归展');
-    await tap(btn(page,'工作清单'),isMobile);
+  await page.goto(route);
+  await expect(page.locator('.stop')).toHaveCount(10);
+  for(let i=0;i<10;i++){
+    await press(page.locator('.stop').nth(i),isMobile);
+    await expect.poll(()=>page.locator('.picture img').evaluate(i=>i.complete && i.naturalWidth>0)).toBe(true);
+    await press(page.getByRole('button',{name:'返回文物展厅'}),isMobile);
   }
-  await expect(page.getByText('已归展',{exact:true})).toHaveCount(10);
+  await press(page.getByRole('button',{name:'去做跨展柜挑战'}),isMobile);
+  for(const [i,pick] of [1,0,1,2].entries()){
+    await press(page.locator('.option').nth(pick),isMobile);
+    await press(page.getByRole('button',{name:'核对线索'}),isMobile);
+    await press(page.getByRole('button',{name:i===3?'查看结业卡':'下一道挑战'}),isMobile);
+  }
+  await expect(page.getByRole('heading',{name:'跨展柜挑战完成'})).toBeVisible();
+  await expect(page.getByText(/完成 4 \/ 4 道/)).toBeVisible();
 });

@@ -1,0 +1,10 @@
+{
+  "id": "museum-docent",
+  "name": "小小博物馆讲解员",
+  "description": "走进前海博物馆，给十件国宝找线索、读铭文、排工序，开一场自己的讲解。",
+  "entry": "index.html",
+  "cover": "cover.svg",
+  "published": true,
+  "tags": ["文物探秘", "亲子讲解"],
+  "order": 3
+}

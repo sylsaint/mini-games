@@ -5,7 +5,7 @@ test("retired treasure game is absent from the lobby, catalog, and direct routes
   request,
 }) => {
   await page.goto("/");
-  await expect(page.locator(".game-card")).toHaveCount(2);
+  await expect(page.locator(".game-card")).toHaveCount(3);
   await expect(page.getByRole("link", { name: /逃出马王堆/ })).toBeVisible();
   await expect(page.getByRole("link", { name: /马王堆寻宝/ })).toHaveCount(0);
   const catalog = await request.get("/games.json");
@@ -13,6 +13,7 @@ test("retired treasure game is absent from the lobby, catalog, and direct routes
   expect((await catalog.json()).map((game) => game.id)).toEqual([
     "twenty-four",
     "escape-mawangdui",
+    "museum-docent",
   ]);
   for (const route of [
     "/games/mawangdui-treasure/",

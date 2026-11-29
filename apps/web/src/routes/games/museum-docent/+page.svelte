@@ -1,4 +1,4 @@
 <script>
-  import MuseumDocent from "../../../../../../packages/games/src/MuseumDocent.svelte";
+  import MuseumCanvas from "../../../../../../packages/games/src/MuseumCanvas.svelte";
 </script>
-<MuseumDocent />
+<MuseumCanvas />

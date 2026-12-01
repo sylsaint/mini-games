@@ -5,10 +5,12 @@
  import {worlds} from './tide-worlds/levels.js';
  import {picture} from './tide-worlds/world-art.js';
  import {start,action} from './tide-worlds/engine.js';
+ import {createFoldedAudio,soundtrack} from './tide-worlds/sound.js';
  const key='yoyo-folded-worlds-v1';
  let world=$state(null), index=$state(0), progress=$state({}), board=$state(null), log=$state([]);
  let note=$state(''), hint=$state(0), picking=$state(false), selected=$state(null), sound=$state(false), ready=$state(false), showOps=$state(false);
- let audio; let heading=$state();
+ let audio, soundRequest=0; let heading=$state();
+ let playing=$state(''), soundMessage=$state('');
  let page=$derived(world?.pages[index]??null);
  let total=$derived(worlds.filter(w=>w.pages.every(p=>progress[w.id]?.includes(p.id))).length);
  function save(){try{localStorage.setItem(key,JSON.stringify(progress));}catch{}}
@@ -22,35 +24,43 @@
    }
   }catch{}
   ready=true;
+  return ()=>audio?.destroy();
  });
- function notes(ok=false){
-  if(!sound)return;
+ async function switchSound(){
+  const request=++soundRequest;
+  soundMessage='';
+  if(sound){sound=false;audio?.disable();return;}
   try{
-   audio||=new (window.AudioContext||window.webkitAudioContext)();void audio.resume();
-   (ok?[392,523,659,784]:[440]).forEach((hz,i)=>{
-    const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.10;
-    o.frequency.value=hz;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.055,t+.037);g.gain.exponentialRampToValueAtTime(.001,t+.54);
-    o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.55);
+   const Context=window.AudioContext||window.webkitAudioContext;
+   if(!Context)throw Error('AudioContext unavailable');
+   audio??=createFoldedAudio(Context,{
+    onerror:message=>{soundMessage=message;},
+    onplaying:id=>{playing=id;}
    });
-  }catch{}
+   sound=true;
+   // enable() calls resume() synchronously inside this trusted button gesture.
+   if(!(await audio.enable(world?.id??''))&&request===soundRequest)sound=false;
+  }catch{if(request===soundRequest){sound=false;soundMessage='这台浏览器没有打开声音，谜题仍可继续。';}}
  }
  async function chapter(w,i){
-  world=w;index=i;board=start(w.pages[i]);log=[];hint=0;selected=null;note='';
+  world=w;index=i;board=start(w.pages[i]);log=[];hint=0;selected=null;note='';soundMessage='';
+  if(sound)void audio?.setScene(w.id);
   await tick();heading?.focus({preventScroll:true});window.scrollTo(0,0);
  }
  function play(w){
   const i=w.pages.findIndex(p=>!progress[w.id]?.includes(p.id));void chapter(w,i===-1?0:i);
  }
  async function hall(){
-  world=null;board=null;
+  world=null;board=null;soundMessage='';
+  if(sound)void audio?.setScene('');
   await tick();heading?.focus({preventScroll:true});window.scrollTo(0,0);
  }
  function send(e){
   const result=action(page,board,e);note=result.message;
   if(!result.changed)return;
   // The reducer reads state but only mutates its freshly cloned result.
-  log=[...log.slice(-49),board];board=result.state;notes(board.solved);
-  if(board.solved){progress[world.id]=[...new Set([...(progress[world.id]??[]),page.id])];save();}
+  log=[...log.slice(-49),board];board=result.state;
+  if(board.solved){audio?.win(page.id);progress[world.id]=[...new Set([...(progress[world.id]??[]),page.id])];save();}
  }
  function rewind(){if(log.length&&!board.solved){board=log.at(-1);log=log.slice(0,-1);selected=null;note='已经回到上一步。';}}
  function toggle(){picking=!picking;selected=null;note=picking?'点要移动的画，再点目标格。':'已切回拖动。';}
@@ -60,8 +70,9 @@
  <header class="bar">
   <a href="/" aria-label="回到悠悠游戏大厅">‹ 游戏大厅</a>
   <span class="identity">折 页 之 间</span>
-  <button type="button" class="quiet" aria-pressed={sound} onclick={()=>{sound=!sound;notes();}}>音效{sound?'开':'关'}</button>
+  <button type="button" class="quiet" aria-pressed={sound} onclick={switchSound}>声音{sound?'开':'关'}</button>
  </header>
+ {#if soundMessage}<p class="sound-warning" role="status">{soundMessage}</p>{/if}
  <main>
  {#if !world}
   <section class="intro">
@@ -96,6 +107,7 @@
     <p class="label">{world.title} <span>／</span> {index+1} / {world.pages.length}</p>
     <h1 tabindex="-1" bind:this={heading}>{page.title}</h1>
     <p class="line">{board.solved?page.win:page.line}</p>
+    {#if sound&&soundtrack[world.id]}<p class="track" data-score={playing} aria-label="当前配乐">♫ {soundtrack[world.id].title}{playing!==world.id&&!soundMessage?' · 准备中':''}</p>{/if}
     {#if board.solved}
      <Button onclick={()=>index+1<world.pages.length?chapter(world,index+1):hall()}>{index+1<world.pages.length?'翻下一页':'收下印记，回到画集'}</Button>
     {:else}
@@ -120,7 +132,13 @@
   <summary>创作手记 · 关于《画中世界》</summary>
   <p>Gorogoa 的画格既是手绘分镜，也是可移动的空间。Jason Roberts 用缩放、相邻边缘、前景剥离和拼接，让谜题推动故事，而不只是挡在故事前面。原作故意打散了主人公的记忆和时间线。这里沿用四格画的语法，画面、故事与谜题均为原创。</p>
   <a href="https://gdcvault.com/play/1025448">作者的 GDC 设计分享</a> · <a href="https://www.annapurna.com/interactive/gorogoa">原作介绍</a> · <a href="/games/tide-post/offline.html" target="_blank" rel="noopener">原版潮汐邮局及完整创作手记 ↗</a>
- </details></footer>
+ </details>
+ <details class="credits"><summary>七卷配乐 · 曲目与来源</summary>
+  <p>古典曲目的游戏编配：每卷使用不同音色，场景解开时音乐压低，让环境声在前。音符来自 Mutopia 乐谱，不使用现成录音；无需请求第三方音频服务。</p>
+  <ul>{#each worlds as w (w.id)}{@const song=soundtrack[w.id]}<li>{w.title}：<a href={song.source}>{song.title}</a>（{song.license}）</li>{/each}</ul>
+  <p>温室曲谱：Philippe Hézaine / Mutopia；截取、调整速度和改编音色后的温室乐谱仍按 <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a> 提供。</p>
+ </details>
+ </footer>
 </div>
 <style>
  .worlds{min-height:100vh;background:radial-gradient(ellipse at 24% 2%,#284c4a,transparent 48%),radial-gradient(ellipse at 95% 45%,#283446,transparent 52%),#172a2d;color:#f8e4c4;padding:0 clamp(16px,4vw,56px) 34px}
@@ -145,9 +163,10 @@
  .playcopy h1{font-size:clamp(27px,4.5vw,47px);letter-spacing:.06em}.line{margin:10px 0 18px}.controls{display:flex;gap:7px;flex-wrap:wrap;font-size:13px}
  .worlds :global(.yoyo-button){background:#edc897;color:#17292a;min-height:40px;font-weight:600}.worlds :global(.yoyo-button.outline){background:#213a3f;color:#fff0d1;border-color:#a88e6879;font-weight:500}
  .worlds :global(.yoyo-button.outline[aria-pressed="true"]){border-color:#ffdb9f}
+ .track{color:var(--world);font-size:12px;margin:-7px 0 13px;line-height:1.5}.sound-warning{max-width:1110px;margin:8px auto;color:#ffddb0;font-size:13px}.credits{margin-top:8px}.credits ul{padding-inline-start:1.3em}
  .hint{border-left:2px solid var(--world);padding-left:10px;color:#f9dba8;line-height:1.55;font-size:14px}.guide{font-size:13px}.note{font-size:13px;min-height:1.7em;margin:7px 0 0;color:#f0cfa3}
  footer{border-top:1px solid #ccb58a66;padding-top:11px;font-size:13px;line-height:1.65;color:#e4cfae;margin-top:23px}footer summary{cursor:pointer}footer p{max-width:74ch}
  @media(max-width:850px){.catalog{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.play{gap:18px}}
- @media(max-width:650px){.worlds{padding-inline:13px}.bar{min-height:45px}.intro{display:block;margin:22px 0 18px}.deck,.line{font-size:14px}.stamps{margin:13px 0 0}.catalog{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.folio{padding:9px}.folio .label{font-size:9px}.cover{aspect-ratio:1.38}.play{display:flex;flex-direction:column;gap:10px}.playcopy,.canvas{width:100%}.line{margin:7px 0 9px}.return{margin:9px 0}.return :global(.yoyo-button){min-height:34px;padding:.25rem .68rem}.controls :global(.yoyo-button){padding:.4rem .65rem;min-height:36px}}
+ @media(max-width:650px){.worlds{padding-inline:13px}.bar{min-height:45px}.intro{display:block;margin:22px 0 18px}.deck,.line{font-size:14px}.stamps{margin:13px 0 0}.catalog{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.folio{padding:9px}.folio .label{font-size:9px}.cover{aspect-ratio:1.38}.play{display:flex;flex-direction:column;gap:10px}.playcopy,.canvas{width:100%}.line{margin:7px 0 9px}.track{margin:-3px 0 6px}.return{margin:9px 0}.return :global(.yoyo-button){min-height:34px;padding:.25rem .68rem}.controls :global(.yoyo-button){padding:.4rem .65rem;min-height:36px}}
  @media(prefers-reduced-motion:reduce){.volume{transition:none}}
 </style>

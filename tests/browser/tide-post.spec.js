@@ -51,3 +51,37 @@ test('portal preserves the public path and migrates original chapter progress',a
  await expect(page.getByRole('heading',{name:'让溪水拐弯'})).toBeVisible();
  expect((await request.get('/games/tide-post/offline.html')).ok()).toBe(true);
 });
+
+test('sound is opt-in and the actual playing score follows the selected scene',async({page})=>{
+ await page.addInitScript(()=>{
+  const Native=window.AudioContext||window.webkitAudioContext;
+  window.foldedContexts=[];
+  if(!Native)return;
+  window.AudioContext=function(){
+   const a=new Native();const original=a.createOscillator.bind(a);
+   const record={a,notes:0};window.foldedContexts.push(record);
+   a.createOscillator=()=>{record.notes++;return original();};
+   return a;
+  };
+ });
+ const errors=[];
+ page.on('pageerror',err=>errors.push(err.message));
+ await page.goto(path);
+ await expect(page.locator('[data-ready="true"]')).toBeVisible();
+ await page.locator('[data-world="tide"]').click();
+ await expect(page.getByRole('button',{name:'声音关'})).toBeVisible();
+ expect(await page.evaluate(()=>window.foldedContexts.length)).toBe(0);
+ await page.getByRole('button',{name:'声音关'}).click();
+ await expect(page.locator('[data-score="tide"]')).toContainText('吉姆诺佩第');
+ await expect.poll(()=>page.evaluate(()=>window.foldedContexts[0]?.notes??0)).toBeGreaterThan(0);
+ await page.getByRole('button',{name:/回到画集/}).click();
+ await page.locator('[data-world="clock"]').click();
+ await expect(page.locator('[data-score="clock"]')).toContainText('BWV 846');
+ await expect.poll(()=>page.evaluate(()=>window.foldedContexts[0]?.notes??0)).toBeGreaterThan(2);
+ await page.getByRole('button',{name:'声音开'}).click();
+ await expect(page.locator('[data-score]')).toHaveCount(0);
+ const stopped=await page.evaluate(()=>window.foldedContexts[0].notes);
+ await page.waitForTimeout(450);
+ expect(await page.evaluate(()=>window.foldedContexts[0].notes)).toBe(stopped);
+ expect(errors).toEqual([]);
+});

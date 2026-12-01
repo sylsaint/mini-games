@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#162d2d"><title>潮汐邮局 · 最后一封信</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#152c2c;color:#f4e4c4;font-family:system-ui,sans-serif;min-height:100vh}body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 46% 18%,#34605a80,transparent 63%),repeating-linear-gradient(117deg,transparent 0 5px,#0000000a 6px 7px);z-index:-1}button,summary{font:inherit;cursor:pointer}button{color:inherit;background:#203a39;border:1px solid #bea47f66;border-radius:6px;padding:8px 12px}button:hover{background:#365251}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ffc978;outline-offset:3px}button:disabled{opacity:.42;cursor:default}.layout{max-width:1090px;margin:auto;padding:22px 24px 34px}.head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #bea47f4f;padding-bottom:13px;gap:8px}.brand{font-size:12px;letter-spacing:.23em;color:#efd2a2}.head nav{white-space:nowrap;display:flex;gap:6px}.head button{font-size:13px}.main{display:grid;grid-template-columns:minmax(0,590px) minmax(240px,1fr);align-items:center;gap:clamp(24px,5vw,68px);padding-top:25px}.stage{min-width:0}.board{aspect-ratio:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:5px;background:#102322;border:1px solid #9a8461;padding:6px;position:relative;border-radius:5px;isolation:isolate}.cell{border:1px dashed #bba27849;position:relative;min-width:0;min-height:0;background:repeating-linear-gradient(45deg,#ffffff03 0 1px,transparent 1px 7px)}.cell:empty:after{content:"✧";position:absolute;inset:0;display:grid;place-items:center;color:#bba27860;font-size:24px}.cell.over{outline:2px solid #ffc978;outline-offset:0}.tile{display:block;width:100%;height:100%;position:relative;overflow:hidden;touch-action:none;cursor:grab;user-select:none;border:0;padding:0;border-radius:0;background:none;color:#fff5da}.tile:hover{background:none}.tile:active{cursor:grabbing}.tile svg,.ghost svg{width:100%;height:100%;display:block}.tile.picked{outline:3px solid #ffcf88;outline-offset:-3px}.tag{position:absolute;bottom:8px;left:8px;font-size:10px;padding:3px 6px;background:#122824db;color:#fff0c9;border-radius:2px;pointer-events:none;letter-spacing:.09em}.rewind{position:absolute;right:6px;bottom:6px;padding:3px 7px;background:#142e2ce8;font-size:13px;z-index:1}.ghost{position:fixed;z-index:10;box-shadow:0 12px 34px #0007;pointer-events:none;opacity:.9;transform:rotate(-2deg)}.dragging{opacity:.36}.scene{font-family:"Songti SC","Noto Serif CJK SC",serif}.eyebrow{font:12px system-ui;letter-spacing:.26em;color:#efc889}.scene h1{font-size:clamp(46px,6vw,83px);font-weight:650;letter-spacing:.06em;line-height:1.08;margin:10px 0 12px}.scene h2{font-weight:500;font-size:clamp(25px,3vw,36px);margin:8px 0 6px}.story{color:#e5d5b6;line-height:1.8;font-size:16px;min-height:3.6em}.utility{display:flex;flex-wrap:wrap;gap:8px;font:14px system-ui;margin-top:12px}.hint{border-left:2px solid #d19a64;padding:0 10px;color:#ffdfa0;font:14px/1.65 system-ui;margin:12px 0}.hint:empty{display:none}.chapters{display:flex;gap:8px;margin-top:20px;font:13px system-ui}.chapters button{border-radius:50%;width:32px;height:32px;padding:0}.chapters .active{background:#ebc58c;color:#20312f}.rule{font-size:12px;margin:10px 0 0;color:#d2bd9e;line-height:1.55}.primary{background:#edc58a;color:#20312f;border-color:#f4d6a2;font-weight:bold}.primary:hover{background:#ffdb9f}.feedback{min-height:1.5em;font-size:13px;margin-top:6px;color:#f4d49b}.badge{display:inline-block;transform:rotate(-6deg);border:1px solid #bd6e5c;color:#f1a791;padding:5px 8px;letter-spacing:.16em;font:12px system-ui;margin-bottom:11px}.board.intro{display:block;overflow:hidden;padding:0}.board.intro>svg{width:100%;display:block}.folio{margin:27px auto 0;max-width:1050px;border-top:1px solid #bea47f4f;color:#e2d0af;padding-top:13px;font-size:14px;line-height:1.7}.folio a{color:#ffd69c}.folio h3{color:#f5dfb1;margin-bottom:0}.folio p{max-width:74ch}.flash{animation:flash .65s ease-out}@keyframes flash{from{opacity:.48;transform:scale(1.024)}to{opacity:1;transform:scale(1)}}.zoomIn{animation:zoomIn .44s cubic-bezier(.2,.7,.2,1)}@keyframes zoomIn{from{opacity:.55;transform:scale(.91)}to{opacity:1;transform:scale(1)}}.shine{animation:shine 2.2s ease-out both}@keyframes shine{from{opacity:.08}to{opacity:1}}.flow{stroke-dasharray:7 12;animation:flow .65s linear infinite}@keyframes flow{to{stroke-dashoffset:-19}}@media(max-width:720px){.layout{padding:10px 12px 22px;max-width:490px}.head{padding-bottom:8px}.head button{padding:5px 8px}.brand{letter-spacing:.13em}.main{display:flex;flex-direction:column;align-items:stretch;gap:13px;padding-top:13px}.scene{order:-1}.stage{order:1}.scene h1{font-size:43px;margin:3px 0}.scene h2{font-size:24px;margin:4px 0}.story{font-size:14px;line-height:1.6;min-height:0;margin:6px 0}.eyebrow{font-size:10px}.chapters{margin-top:0;position:absolute;right:0;top:10px}.chapters button{width:24px;height:24px;font-size:11px}.scene{position:relative}.utility{margin-top:7px;gap:6px;font-size:13px}.utility button{padding:5px 8px}.badge{margin:3px 0}.tag{font-size:9px;bottom:4px;left:4px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style></head>
+<body><div class="layout">
+<header class="head"><span class="brand">潮汐邮局 ／ 海图室</span><nav><button id="sound" aria-pressed="false">音效：关</button><button id="help" aria-expanded="false">操作</button></nav></header>
+<main class="main"><section class="stage" aria-label="游戏棋盘"><div id="board" class="board"></div><p id="helpText" class="rule" hidden>点画中的细节进入下一层；拖动整幅画可以换位置、拼边或叠放。也可以按住 Shift 点一下（手机用下方「点选移动」）选画，再点目标格；按 Esc 取消。画格右下方的 ↶ 返回远景。</p><div id="status" class="feedback" role="status" aria-live="polite"></div></section>
+<section class="scene" id="scene" aria-label="章节"></section></main>
+<details class="folio"><summary>创作手记 · 《画中世界》是怎样设计的？（轻微剧透）</summary>
+<h3>设计：画框同时也是规则</h3><p>Jason Roberts 从可移动的漫画分镜和能够通往别处的卡牌出发。画框决定玩家能看见什么，却不决定两幅图是否相通：相邻的边线能连成一条路，前景可以从背景分离，缩放则让本来不在同一个尺度的事物相接。GDC 演讲还展示了如何借视差与参照系设计机关。<a href="https://gdcvault.com/play/1025448">Roberts 的 GDC 演讲</a> · <a href="https://media.gdcvault.com/gdc2018/presentations/Roberts_Jason_Gorogoa_design_of.pdf#page=31">分镜如何接起来</a>。</p>
+<h3>美术：让细节同时承担线索</h3><p>原作发展早期使用铅笔纸稿、扫描上色，还借助 Blender 制作动画和空间数据；发行方称成品拥有数以千计的细致手绘插画。建筑轮廓、边缘和重复图案既在构图里成立，也能成为可操作的接点。这里改用原创矢量版画：靛青海面、朱砂邮戳、琥珀灯光和统一的蚀刻纹理。<a href="https://www.gamedeveloper.com/design/road-to-the-igf-jason-roberts-i-gorogoa-i-">作者访谈：画法与创作来源</a> · <a href="https://www.annapurna.com/interactive/gorogoa">发行方介绍</a>。</p>
+<h3>剧情与关卡：操作本身揭开下一幕</h3><p>原作从男孩的一次奇遇展开，成长、追寻与破碎的记忆散在不同时间的画格里。作者说他心中有时间线，故意让呈现像打散的记忆。局部关卡用观察、缩放、并排和叠放逐步增加难度；后面的谜题要求把几条规则结合起来，故事也随解出的动作向前。<a href="https://gamepilgrim.com/2020/01/20/developer-interview-jason-roberts/">作者谈叙事与时间线</a>。</p><p>本作是独立短篇，不使用原作素材或谜题。四章分别训练接路、拆框与叠画、三画连续传递、跨时间组合。终章的回信由你在画中完成，而不是答完题才播放。</p>
+</details></div>
+<script>
+const $=s=>document.querySelector(s), board=$('#board'), scene=$('#scene'), status=$('#status');
+let serial=0;
+const r=(x,y,w,h,c,more='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" ${more}/>`;
+const p=(d,c,s='#253735',w=1.6,more='')=>`<path d="${d}" fill="${c}" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${more}/>`;
+const c=(x,y,z,f,s='none',w=1)=>`<circle cx="${x}" cy="${y}" r="${z}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`;
+const g=(t,body)=>`<g transform="${t}">${body}</g>`;
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const ink='#243c38', amber='#ffcf79', sea='#3b7473', sand='#d7b786', rust='#ac5946', sky='#b1bbb1';
+const bird=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,p('M-19 3Q-13 -8 -5 -1Q-2 -16 11 -18Q4 -9 3 -2Q13 -7 20 -4Q11 -1 5 6Q-4 11 -19 3Z','#f5e9c9',ink)+p('M-9 1l-13 3l10 1','none','#b77b45',2.2));
+const envelope=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,r(-20,-12,40,25,'#efce9b','rx="2" stroke="#553e33" stroke-width="2"')+p('M-19 -11L0 2L19 -11M-19 11l12 -10M19 11L7 1','none','#945d41',1.1)+c(0,2,4,'#b15843'));
+const figure=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,p('M-6 13l-5 17m16 -17 4 17M-12 -2l-7 13M11 -1l10 10','none','#203a37',3)+p('M-10 -8Q0 -13 10 -8l4 25h-30Z',rust)+c(0,-15,7,'#d9aa78',ink)+p('M-10 -16q3 -14 17 -8l4 8z','#243c38')+p('M-8 -5q11 6 18 -1M-10 -3l-8 9','none','#f4c983',3));
+const house=(x,y,s=1,col='#dac197')=>g(`translate(${x} ${y}) scale(${s})`,p('M0 36L8 11L38 13L42 38L42 78H0Z',col)+p('M-7 35L8 9L26 0L48 35L42 41L-4 41Z','#684e43')+p('M0 37L26 10L39 37M3 31l32 0M8 25l22 0M12 19h14','none','#c68860',1.1)+r(6,47,9,12,'#38514b')+r(25,47,8,12,'#38514b')+r(17,65,11,13,'#69634e')+p('M10 49v8M27 50v7M1 62h40','none','#e6d0a4',.8));
+const lighthouse=(x,y,s=1,lit=false)=>g(`translate(${x} ${y}) scale(${s})`,p('M-25 106L-16 18L16 18L25 106Z','#dfc6a0')+p('M-19 43h38l3 18h-44Z','#a75244','none')+p('M-22 68h44l2 15h-48Z','#a75244','none')+p('M-22 17v-34l9 -9h26l9 9v34Z',lit?amber:'#4e7367')+p('M-27 -15L0 -40l27 25Z','#715244')+p('M-27 18h54m-42 -33v31M0 -15v31M15 -15v31M0 -39v-8','none',ink,2.1)+r(-6,90,12,16,ink)+c(0,-1,11,'none',amber,1.2));
+const waves=(n=14,col='#c5c5a2')=>rep(n,i=>{const x=(i*89)%240,y=157+(i*27)%92;return p(`M${x-16} ${y}q8 -3 16 0t16 0`,'none',col,.9,'opacity=".5"');});
+const ridge=(night=false)=>r(0,0,256,256,night?'#2e4f59':'#c6c9af')+c(193,53,25,night?'#ffe6a3':'#edcf91')+p('M0 128L29 105L55 117L82 79L110 108L140 83L177 130L203 96L256 128V196H0Z',night?'#43616a':'#7f9c91','none')+p('M0 144L36 127L62 139L119 107L157 141L216 110L256 144V187H0Z',night?'#204852':'#62847d','none')+r(0,151,256,105,night?'#244957':'#568282')+waves();
+const rocks=(f='#7a7e61')=>p('M0 238L32 207L62 217L89 185L118 198L135 184L182 213L214 203L256 227V256H0Z',f)+rep(11,i=>p(`M${(i*37)%254} ${224+i%4*9}l15 -8l13 4`,'none','#e4c28d',.8,'opacity=".46"'));
+const ring=(x,y,rr,fill='none')=>c(x,y,rr,fill,'#c18d57',4)+c(x,y,rr-8,'none','#f0cd8f',1.5)+c(x,y,rr+5,'none','#463f33',1.3);
+const rays=(x,y)=>`<g class="shine">${p(`M${x} ${y}L256 ${y-47}v94Z`,'#ffd68b66','none')+p(`M${x} ${y}L0 ${y-41}v82Z`,'#ffd68b44','none')+c(x,y,26,'#ffd98c66')+c(x,y,10,'#fff1b5')}</g>`;
+const flow=d=>p(d,'none','#458885',15)+p(d,'none','#f2e1af',3,'class="flow"');
+const canal=(d)=>p(d,'none','#3b5348',29)+p(d,'none','#c4b489',24)+p(d,'none','#6a7663',12)+p(d,'none','#e7cc96',1,'stroke-dasharray="2 9"');
+function art(id,solved=false,turn=0){
+ const uid='u'+(++serial);let a='',overlay=['glass','moon'].includes(id);
+ switch(id){
+ case 'poster': a=ridge(true)+g('translate(0 -18)',rocks('#3a5c58'))+lighthouse(194,101,.8,true)+p('M8 221Q77 193 110 201T246 211','none','#dec295',4)+p('M8 227Q77 199 110 207T246 217','none','#dec295',.9)+house(39,156,.95)+house(78,153,.75,'#a99273')+figure(137,205,.91)+bird(62,79,.69)+bird(93,68,.46)+envelope(43,62,1.08)+g('translate(49 63) rotate(-10)',c(0,0,22,'none','#a66750',1.2)+c(0,0,19,'none','#a66750',.6))+rep(35,i=>c((i*91)%252,(i*29)%125,i%3===0?1.1:.6,'#e6cca1'));break;
+ case 'town':a=ridge()+rocks('#7d8265')+house(21,153,.91)+house(69,140,1.23,'#ddbea0')+house(122,170,.74,'#c68f69')+p('M0 256Q85 220 101 213Q137 223 195 256Z','#be9e73')+r(84,194,27,28,'#304941','stroke="#a95943" stroke-width="3"')+envelope(97,208,.53)+figure(121,228,.73)+bird(183,130,.57);break;
+ case 'plan':a=r(0,0,256,256,'#bda582')+r(25,24,206,210,'#e7cda0','stroke="#574c3d" stroke-width="2"')+r(34,33,188,192,'none','stroke="#795e43"')+rep(12,i=>p(`M49 ${48+i*14}q24 -8 50 0t103 0`,'none','#a58c65',.9))+p('M40 192Q82 147 107 158Q126 163 148 112Q178 73 218 91','none','#a45445',3,'stroke-dasharray="4 5"')+c(144,118,34,'#b9b692',ink,2)+p('M117 134l28 -30l31 29M133 115l14 17l15 -11','none',ink,3)+c(149,107,5,'#d4a86c')+p('M48 73h32m-32 6h19','none','#645945',1)+p('M190 178l12 29m-24 -9l33 -12','none','#ac5946',.9);break;
+ case 'cliff':a=ridge()+p('M0 153Q90 134 142 157T256 179V256H0Z','#8f8468')+p('M0 173C77 167 130 169 256 188M0 206C77 200 130 202 256 221','none','#d5b888',6)+p('M0 191C77 185 130 187 256 205','none','#543f35',15)+p('M0 191C77 185 130 187 256 205','none','#d7a979',1.5,'stroke-dasharray="3 8"')+house(19,95,.77)+figure(54,168,1.14)+envelope(69,171,.57);if(solved)a+=g('translate(207 188)',bird(0,0,.6));break;
+ case 'bridge':a=ridge()+p('M0 157Q116 138 256 122V256H0Z','#83816c')+p('M0 188Q90 156 256 144M0 221Q90 189 256 177','none','#d5b888',6)+p('M0 205Q90 173 256 161','none','#543f35',15)+p('M0 205Q90 173 256 161','none','#d7a979',1.5,'stroke-dasharray="3 8"')+lighthouse(185,97,.55)+rep(11,i=>p(`M${i*24} ${180-i*3}v-22`,'none','#453f37',2));if(solved)a+=`<g><animateTransform attributeName="transform" type="translate" from="-20 181" to="178 149" dur="1s" fill="freeze"/>${bird(0,0,.78)+envelope(0,10,.34)}</g>`;break;
+ case 'window':a=ridge(true)+r(0,207,256,49,'#78644d')+p('M0 21H256M33 0V206H225V0M0 208h256','none','#6f5a44',9)+p('M36 0V206H222V0','none','#af8f66',2)+envelope(195,204,.44);break;
+ case 'tower':a=ridge(true)+rocks('#666b58')+lighthouse(155,117,1.05)+p('M0 226q55 -23 90 -9t85 -7','none','#c1af84',2);break;
+ case 'socket':a=ridge(true)+r(0,166,256,90,'#8f7259')+r(9,7,238,230,'#536e65','stroke="#b58e60" stroke-width="4"')+p('M11 165H244M38 10V234M219 10V232','none','#bb9a69',3)+ring(128,128,63,solved?'#e6a95b':'#354c49')+rep(8,i=>{let t=i*Math.PI/4;return c(128+75*Math.cos(t),128+75*Math.sin(t),2.8,'#f0c87b');});if(solved)a+=rays(128,128);break;
+ case 'glass':case 'moon':a=p('M0 0H256V256H0Z M128 65a63 63 0 1 0 0 126a63 63 0 1 0 0 -126Z','#544f3cdb','#deb178',2,'fill-rule="evenodd"')+r(9,9,238,238,'none','stroke="#c39966"')+ring(128,128,63,id==='glass'?'#e4a861b5':'#ffe4a5bf')+p('M103 88q-20 17 -19 37M109 87h1','none','#fff0c0',3);break;
+ case 'spring':a=ridge()+rocks()+p('M13 236L53 165L88 167L97 143L123 132L151 165L189 179L245 244Z','#646b5e')+r(106,167,45,36,'#a7a181','stroke="#b8a579" stroke-width="3"')+p('M112 181Q126 165 143 181M112 190q12 4 30 -4','none','#8ed1c5',2)+rep(13,i=>p(`M${(i*37)%250} ${230+i%4*4}l4 -12l3 8`,'none','#d4b47d',1));break;
+ case 'water':a=ridge()+r(0,72,256,184,'#859479')+canal('M63 125Q99 128 123 128H256')+p('M41 131q26 -54 62 0v27H41Z','#bc9d73')+p('M54 133q14 -32 36 0v12H54Z','#3f6867')+c(73,118,10,'#86b6aa')+waves(11,'#d8ba83');if(solved)a+=flow('M99 128H256');break;
+ case 'valve':a=r(0,0,256,256,'#927f61')+rep(13,i=>p(`M0 ${i*20}h256M${(i*27)%256} ${i*20}v20`,'none','#c0a77a',1))+r(23,23,210,210,'#a29673','stroke="#655e4b" stroke-width="3"')+g('translate(128 128) rotate('+turn*90+') translate(-128 -128)',canal('M128 0V97Q128 128 157 128H256'))+c(128,128,30,'#86674e',ink,2)+c(128,128,21,'#b98351',ink,1)+p('M112 128h32m-16 -15v30','none','#f2d09a',4);if(solved)a+=flow('M0 128H97Q128 128 128 157V256');break;
+ case 'mill':a=ridge()+r(0,150,256,106,'#7e8d6d')+canal('M128 0V147')+p('M130 164q63 -15 126 12v80H4v-29Z','#497c7b')+waves()+house(172,94,1.11)+c(128,161,49,'#bc9463',ink,4)+`<g>${solved?'<animateTransform attributeName="transform" type="rotate" from="0 128 161" to="360 128 161" dur="3s" repeatCount="indefinite"/>':''}${rep(8,i=>g(`rotate(${i*45} 128 161)`,p('M128 161v-46m-10 8h20','none',ink,4)))}${c(128,161,7,'#694e38',ink)}</g>`;if(solved)a+=flow('M128 0V108');break;
+ case 'lantern':a=ridge(true)+house(39,112,1.8)+p('M0 208q91 -8 256 13','none','#af8a65',4)+r(85,180,44,34,'#514c40','stroke="#c9a47a" stroke-width="2"')+ring(106,194,13,'#e9b875')+figure(150,218,.95)+envelope(119,198,.44);break;
+ case 'sky':a=ridge(true)+p('M0 172q36 -24 78 -20q41 14 89 1q47 -19 89 3v100H0Z','#295760','none')+waves()+ring(128,128,63,'#213b49')+rep(42,i=>c((i*67)%253,(i*43)%153,i%4===0?1.18:.58,'#ecd5a8'));break;
+ case 'dock':a=ridge(true)+p('M0 195L47 158L69 173L103 174L120 189L136 189L164 165L200 171L256 193v63H0Z','#59756d')+p('M0 229l56 -40l66 0l49 12l85 18','none','#c7a478',4)+house(15,120,.92)+house(164,122,.92)+house(206,140,.8)+p('M42 162v44m127 -41v55','none',ink,3)+g('translate(133 197)',boat(false));break;
+ case 'bay':a=ridge(true)+r(0,124,256,132,'#325f67')+waves(25)+ring(128,128,63,solved?'#dbb778':'#284d57');if(solved)a+=`<g class="shine">${p('M128 148l-51 104h103Z','#ffce774c','none')+`<g><animateTransform attributeName="transform" type="translate" from="-22 223" to="134 206" dur="1.5s" fill="freeze"/>${boat(true)}</g>`}</g>`;break;
+ }
+ return `<svg viewBox="0 0 256 256" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="${uid}" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 6l7 -5M-3 2l3 -2" stroke="#281b1c" stroke-width=".32" opacity=".20"/><circle cx="4" cy="5" r=".4" fill="#fff2ca" opacity=".38"/></pattern></defs>${a}${overlay?'':r(0,0,256,256,'url(#'+uid+')','pointer-events="none"')}${r(3,3,250,250,'none','stroke="#edcd9a" opacity=".25"')}</svg>`;
+}
+function boat(lit){return p('M-29 8H29L17 20H-18Z','#8f5645')+p('M1 8v-39L23 2H1Z',lit?'#f8cc82':'#d6b78b')+p('M-3 -23l-19 26h19Z','#ad886b')+envelope(0,12,.4);}
+const story=[
+ {title:'断开的路',time:'一九六四 · 黄昏',line:'退潮前，最后一封信得送到灯塔。可去灯塔的路，在海图里断开了。',tiles:['town',null,null,'plan'],win:'两段路接成了一段。海鸟叼着信飞过了断崖。',hint:['小镇里有一扇带信封标记的门；海图里也藏着一段路。','点小镇的门和海图的圆形山崖，再把桥拖到断崖右边，让两边轨迹在边缘接上。']},
+ {title:'借来一束光',time:'一九六四 · 入夜',line:'海鸟找到了灯塔。可值夜人摸索着一圈空空的灯座。',tiles:['window',null,null,'tower'],win:'灯亮起来了。值夜人读完信，转身跑向山上的水闸。',hint:['左画的金色圆环在窗框前面。试试把它从画上取走。','把带金色圆环的画拖到空格，留下窗景；点右画的塔顶，再把拆下的镜片叠到灯座上。']},
+ {title:'让溪水拐弯',time:'一九六四 · 潮水将至',line:'信上画着一条避潮水路。只有让旧水轮转起来，河口的闸门才会打开。',tiles:['spring','mill','valve',null],win:'空了许久的水槽重新响起来。水轮转动，闸门从黑水里升起。',hint:['先找出泉水的出口和水轮接水的开口。水槽不是直的。','点开泉眼，摆成左上泉水、右上弯槽、右下水轮；点弯槽的轮柄，直到沟槽从左边接进、向下流出。']},
+ {title:'寄给未来',time:'二〇二六 · 同一片水面',line:'几十年后，有人翻开这幅海图。她认出了图上的灯，想给那个没能回港的邮差寄一封回信。',tiles:[null,'lantern','dock',null],win:'两段时间照在了同一片水面上。船帆越过光带，邮差终于收到了她的回信。',hint:['旧灯能照见另一个年代。港里的小船还缺一条能辨认的航道。','点亮旧灯（点圆窗），把显出的月影拆到空格。点港口的小船放大水湾，让夜空在水湾正上方，再把月影叠到水湾。']}
+];
+const names={town:'邮局小镇',plan:'黄昏的旧海图',cliff:'向右延伸的断崖路',bridge:'从左伸进来的桥',window:'旧窗',tower:'灯塔远景',socket:'圆形灯座',glass:'金色镜片',spring:'山坡上的泉眼',water:'出水渠',valve:'可转动的弯槽',mill:'水轮',lantern:'旧灯',sky:'夜空',moon:'月影',dock:'旧港口',bay:'水湾'};
+const hotspots={town:[97,207,48,'cliff'],plan:[144,118,53,'bridge'],tower:[154,110,48,'socket'],spring:[129,181,47,'water'],lantern:[107,190,46,'sky'],dock:[131,195,46,'bay'],valve:[128,128,52,null]};
+const back={cliff:'town',bridge:'plan',socket:'tower',water:'spring',sky:'lantern',bay:'dock'};
+const key='tide-post-original-v1';
+let idx=-1,unlocked=0,state=null,undo=[],picked=null,drag=null,clickMove=false,hints=0,sfx=false,audio;
+try{const memo=JSON.parse(localStorage.getItem(key));if(memo&&Number.isInteger(memo.unlocked)&&memo.unlocked>=0&&memo.unlocked<=4)unlocked=memo.unlocked;}catch{}
+function tone(which){if(!sfx)return;try{
+ audio||=new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();
+ const notes={tap:[493],move:[326,392],win:[392,523,659,784]}[which];
+ notes.forEach((hz,i)=>{const o=audio.createOscillator(),gain=audio.createGain(),t=audio.currentTime+.1*i;o.type='sine';o.frequency.value=hz;gain.gain.setValueAtTime(.001,t);gain.gain.exponentialRampToValueAtTime(.055,t+.04);gain.gain.exponentialRampToValueAtTime(.001,t+.55);o.connect(gain).connect(audio.destination);o.start(t);o.stop(t+.56);});
+ }catch{}}
+function save(){try{localStorage.setItem(key,JSON.stringify({unlocked}));}catch{}}
+const copy=x=>JSON.parse(JSON.stringify(x));const remember=()=>undo.push(copy(state));
+function openLevel(i){idx=i;hints=0;clickMove=false;undo=[];picked=null;status.textContent='';state={tiles:[...story[i].tiles],glass:false,moon:false,turn:0,solved:false};render();}
+function announce(s){status.textContent=s;}
+function activeArt(id){
+ return art(id,state.solved,state.turn)+
+ ((id==='window'&&!state.glass)||(id==='sky'&&!state.moon)?`<span style="position:absolute;inset:0;pointer-events:none">${art(id==='window'?'glass':'moon')}</span>`:'')+
+ (state.solved&&['sky'].includes(id)?'<span style="position:absolute;inset:0;pointer-events:none">'+art('moon')+'</span>':'');
+}
+function render(focus=null,fx=''){
+ board.className='board'+(idx<0||idx===4?' intro':'');board.innerHTML='';
+ if(idx<0||idx===4){
+  board.innerHTML=art('poster');
+  scene.innerHTML=idx<0?`<div class="badge">图画机关短篇</div><div class="eyebrow">THE TIDE POST ／ 01—04</div><h1>潮汐邮局</h1><h2>最后一封信</h2><p class="story">潮水会淹没一条路，但淹不掉一封没送到的信。<br>把四方小画里的时间，接到一起。</p><div class="utility"><button class="primary" id="start">${unlocked>0?'继续投递':'开始投递'}</button>${unlocked>0?'<button id="fromStart">从第一章玩</button>':''}</div>`:
+  `<div class="badge">已投递</div><div class="eyebrow">尾声 ／ 退潮以后</div><h1>此信已达</h1><p class="story">她在回信里只写了两句：<br>「那晚我们看见灯了。<br>谢谢你没有把信留在路上。」</p><div class="utility"><button id="start" class="primary">重走送信路</button></div>`;
+  $('#start').onclick=()=>openLevel(idx<0?Math.min(unlocked,3):0);if($('#fromStart'))$('#fromStart').onclick=()=>openLevel(0);return;
+ }
+ const l=story[idx];
+ board.setAttribute('aria-label',l.title+'：四格画板');
+ state.tiles.forEach((id,i)=>{
+  const cell=document.createElement('div');cell.className='cell';cell.dataset.cell=i;
+  if(id){
+   const b=document.createElement('button');b.className='tile'+(picked===i?' picked':'')+(focus===i&&fx?' '+fx:'');b.type='button';b.dataset.tile=i;b.setAttribute('aria-label',names[id]);b.innerHTML=activeArt(id)+`<span class="tag">${names[id]}</span>`;cell.append(b);
+   if(!state.solved){
+    b.addEventListener('pointerdown',begin);
+    b.addEventListener('click',e=>{if(e.detail===0)performTap(i,.5,.5,e.shiftKey,true);});
+    if(back[id]&&!(id==='sky'&&state.moon)){
+     const z=document.createElement('button');z.className='rewind';z.setAttribute('aria-label','返回远景');z.textContent='↶';z.onclick=()=>{remember();state.tiles[i]=back[id];picked=null;announce('回到远景。');render(i);};cell.append(z);
+    }
+   }
+  }else if(picked!==null&&!state.solved){
+   const b=document.createElement('button');b.className='tile';b.textContent='✧ 放在这里';b.setAttribute('aria-label','移到画格 '+(i+1));b.onclick=()=>move(picked,i);cell.append(b);
+  }
+  board.append(cell);
+ });
+ scene.innerHTML=`<div class="eyebrow">第 ${idx+1} 章 ／ ${l.time}</div><h2>${l.title}</h2><p class="story">${state.solved?l.win:l.line}</p>
+ <div class="utility">${state.solved?'<button id="next" class="primary">'+(idx===3?'读回信':'翻到下一页')+'</button>':`<button id="hint">提示${hints===1?' 2/2':''}</button><button id="undo" ${undo.length?'':'disabled'}>撤销</button><button id="clickMove" aria-pressed="${clickMove}">${clickMove?'✓ 点选移动':'点选移动'}</button>`}</div>
+ <p id="hintText" class="hint">${!state.solved&&hints?l.hint[hints-1]:''}</p><div class="chapters" aria-label="选章">${story.map((x,i)=>`<button class="${idx===i?'active':''}" aria-label="第 ${i+1} 章 ${x.title}" title="${x.title}" ${i>unlocked?'disabled':''} data-jump="${i}">${i+1}</button>`).join('')}</div>`;
+ if($('#next'))$('#next').onclick=()=>{if(idx<3){openLevel(idx+1);}else{idx=4;announce('最后一封信已送达。');render();}};
+ if($('#undo'))$('#undo').onclick=()=>{state=undo.pop();picked=null;announce('回到上一步。');render();};
+ if($('#clickMove'))$('#clickMove').onclick=()=>{clickMove=!clickMove;picked=null;announce(clickMove?'先点要移动的画，再点目标格。':'已切回拖动。');render();$('#clickMove').focus();};
+ if($('#hint'))$('#hint').onclick=()=>{hints=Math.min(2,hints+1);$('#hintText').textContent=l.hint[hints-1];$('#hint').textContent=hints===1?'提示 2/2':'提示';};
+ scene.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{const j=Number(b.dataset.jump);if(j!==idx)openLevel(j);});
+ if(focus!==null&&document.activeElement===document.body&&lastKey)board.querySelector(`[data-tile="${focus}"]`)?.focus();
+}
+let lastKey=false;
+document.addEventListener('keydown',e=>{lastKey=true;if(e.key==='Escape'&&picked!==null){picked=null;render();announce('已取消选择。');}});
+document.addEventListener('pointerdown',()=>{lastKey=false;},true);
+function begin(e){
+ if(e.button!==0||drag||state.solved)return;
+ const tile=e.currentTarget,i=Number(tile.dataset.tile),box=tile.getBoundingClientRect();
+ drag={i,tile,x:e.clientX,y:e.clientY,dx:e.clientX-box.left,dy:e.clientY-box.top,box,pointer:e.pointerId,shift:e.shiftKey,moved:false,ghost:null};
+ tile.setPointerCapture(e.pointerId);
+ tile.addEventListener('pointermove',dragging);
+ tile.addEventListener('pointerup',release);tile.addEventListener('pointercancel',release);
+}
+function targetAt(x,y){return document.elementFromPoint(x,y)?.closest('.cell');}
+function dragging(e){
+ const d=drag;if(!d||e.pointerId!==d.pointer)return;
+ if(!d.moved&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<9)return;
+ if(!d.moved){
+  d.moved=true;
+  const id=state.tiles[d.i];
+  let visual=(id==='window'&&!state.glass)?art('glass'):(id==='sky'&&!state.moon)?art('moon'):activeArt(id);
+  const v=document.createElement('div');v.className='ghost';v.style.width=d.box.width+'px';v.style.height=d.box.height+'px';v.innerHTML=visual;document.body.append(v);d.ghost=v;d.tile.classList.add('dragging');
+ }
+ d.ghost.style.left=e.clientX-d.dx+'px';d.ghost.style.top=e.clientY-d.dy+'px';
+ board.querySelector('.over')?.classList.remove('over');
+ const t=targetAt(e.clientX,e.clientY);if(t&&Number(t.dataset.cell)!==d.i)t.classList.add('over');
+}
+function release(e){
+ const d=drag;if(!d||e.pointerId!==d.pointer)return;drag=null;
+ for(const [n,fn] of [['pointermove',dragging],['pointerup',release],['pointercancel',release]])d.tile.removeEventListener(n,fn);
+ d.ghost?.remove();d.tile.classList.remove('dragging');board.querySelector('.over')?.classList.remove('over');
+ if(e.type==='pointercancel')return;
+ if(d.moved){const t=targetAt(e.clientX,e.clientY);if(t)move(d.i,Number(t.dataset.cell));return;}
+ performTap(d.i,(e.clientX-d.box.left)/d.box.width,(e.clientY-d.box.top)/d.box.height,d.shift,false);
+}
+function select(i){picked=i;announce('已选中'+names[state.tiles[i]]+'。点目标画格。');render(i);}
+function performTap(i,x,y,shift,keyAction){
+ if(state.solved)return;if(picked!==null&&picked!==i){move(picked,i);return;}
+ if(shift||clickMove){if(picked===i){picked=null;render(i);}else select(i);return;}
+ const id=state.tiles[i],h=hotspots[id];if(!h)return;
+ if(!keyAction&&Math.hypot(x*256-h[0],y*256-h[1])>h[2]){announce('这里还是远景。试着观察画里有什么特别的小细节。');return;}
+ remember();if(id==='valve'){state.turn=(state.turn+1)%4;announce('弯槽转了四分之一圈。');}else{state.tiles[i]=h[3];announce('眼前的细节变成了一张新画。');}
+ tone('tap');if(!check())render(i,'zoomIn');
+}
+function right(a,b){const i=state.tiles.indexOf(a),j=state.tiles.indexOf(b);return i>=0&&i%2===0&&j===i+1;}
+function below(a,b){const i=state.tiles.indexOf(a),j=state.tiles.indexOf(b);return i>=0&&i<2&&j===i+2;}
+function move(from,to){
+ picked=null;if(from===to||!state.tiles[from]||state.solved){render();return;}
+ const a=state.tiles[from],b=state.tiles[to];
+ if((a==='window'&&!state.glass)||(a==='sky'&&!state.moon)){
+  if(b){announce('前景与背景是两层。找一个空格先放下前景。');render(from);return;}
+  remember();if(a==='window'){state.glass=true;state.tiles[to]='glass';announce('镜片离开了窗框，窗外的海还在。');}else{state.moon=true;state.tiles[to]='moon';announce('月影可以带走，夜空仍留在原处。');}
+ }else if(a==='glass'&&b==='socket'){
+  remember();state.tiles[from]=null;finish();return;
+ }else if(a==='moon'&&b==='bay'){
+  if(!below('sky','bay')){announce('月影落在了海面以外。想想夜空在水湾的哪个方向。');render(from);return;}
+  remember();state.tiles[from]=null;finish();return;
+ }else{
+  remember();state.tiles[to]=a;state.tiles[from]=b;announce(b?'两张画换了位置。':'画移到了新位置。');
+ }
+ tone('move');if(!check())render(to);
+}
+function check(){
+ if((idx===0&&right('cliff','bridge'))||(idx===2&&right('water','valve')&&below('valve','mill')&&state.turn===2)){finish();return true;}
+ return false;
+}
+function finish(){state.solved=true;unlocked=Math.max(unlocked,idx+1);save();tone('win');announce(story[idx].win);render();board.classList.add('flash');$('#next')?.focus({preventScroll:true});}
+$('#sound').onclick=e=>{sfx=!sfx;e.currentTarget.textContent='音效：'+(sfx?'开':'关');e.currentTarget.setAttribute('aria-pressed',String(sfx));tone('tap');};
+$('#help').onclick=e=>{const el=$('#helpText');el.hidden=!el.hidden;e.currentTarget.setAttribute('aria-expanded',String(!el.hidden));};
+render();
+</script></body></html>

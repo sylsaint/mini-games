@@ -4,7 +4,7 @@ import {worlds} from './tide-worlds/levels.js';
 import {soundtrack,effectNames} from './tide-worlds/sound.js';
 test('all seven worlds have distinct authored cues and every puzzle has a sound accent',async()=>{
  assert.deepEqual(Object.keys(soundtrack),worlds.map(w=>w.id));
- assert.deepEqual(effectNames,worlds.flatMap(w=>w.pages.map(p=>p.id)));
+ assert.deepEqual([...effectNames].sort(),worlds.flatMap(w=>w.pages.map(p=>p.id)).sort());
  const signatures=new Set();
  for(const [id,info] of Object.entries(soundtrack)){
   const {notes,length}=(await info.load()).default;

@@ -33,7 +33,19 @@ const effects={
  shadowline:{swish:[630,.44,.034],notes:[57,62,65],voice:'harp'},
  map:{swish:[575,.56,.040],notes:[65,69,74],voice:'bell'},
  echo:{swish:[180,.50,.080],notes:[62,74,74],voice:'bell'},
- surface:{swish:[540,1.28,.082],notes:[64,69,73,76],voice:'harp'}
+ surface:{swish:[540,1.28,.082],notes:[64,69,73,76],voice:'harp'},
+ root:{swish:[580,.91,.081],notes:[62,65,72],voice:'wood'},
+ pollen:{swish:[945,.62,.046],notes:[72,76,79,84],voice:'harp'},
+ counter:{swish:[365,.42,.048],notes:[55,62,67,71],voice:'keys'},
+ chime:{swish:[390,.62,.051],notes:[48,55,64,67],voice:'bell'},
+ zig:{swish:[490,.92,.073],notes:[57,62,65,69],voice:'felt'},
+ lift:{swish:[340,.72,.066],notes:[55,62,67,72],voice:'bell'},
+ reverse:{swish:[1510,.41,.052],notes:[65,69,72,77],voice:'pizz'},
+ curtain:{swish:[970,.72,.059],notes:[62,65,69,74],voice:'harp'},
+ sundial:{swish:[630,.57,.050],notes:[57,62,65,69],voice:'harp'},
+ atlas:{swish:[740,.73,.052],notes:[62,66,71,76],voice:'bell'},
+ longEcho:{swish:[240,.87,.071],notes:[58,65,70,65],voice:'bell'},
+ lastBuoy:{swish:[610,1.32,.078],notes:[60,67,74,79],voice:'felt'}
 };
 export const effectNames=Object.keys(effects);
 const S=.0001;

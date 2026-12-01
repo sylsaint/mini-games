@@ -1,3 +1,4 @@
+import {advanced,newNames} from './advanced.js';
 const R=(a,b)=>['right',a,b];
 const D=(a,b)=>['down',a,b];
 const X=(a,b)=>['diagonal',a,b];
@@ -36,10 +37,10 @@ export const worlds=[
  ]},
  {id:'deep',title:'深海回声站',sub:'在静水深处找到最后一个回声',color:'#8bcacb',cover:'hull',stamp:'潮',pages:[
  page('echo','听见另一格', '探测艇看不见海底。把声脉冲转一道弯，它才能碰到沉在下方的应答仪。',[null,'emitter','receiver','deflect'],[R('deflect','emitter'),D('deflect','receiver'),P('deflect',1)],'应答仪听的是从上往下的回声，发射器向左发出声波。','折板左上、发射器右上、应答仪左下；转折板到右进下出。','一道细光穿过黑水。应答仪终于回了一声。',{actions:{deflect:Q()}}),
- page('surface','把回信送出水面','回声站向水面发了封信。舱门在上，浮筒现在却装满了水。',['hull',null,null,'ballast'],[D('hull','ballast'),P('ballast',1)],'气泡往上走；浮筒需要先排掉一部分水。','把浮筒接到艇舱正下方，点浮筒中央的阀门，直到里面出现气泡。','浮筒托着艇穿出水面。七个世界的回信都到了。',{actions:{ballast:F()}})
+ page('surface','把回信送出水面','回声站向水面发了封信。舱门在上，浮筒现在却装满了水。',['hull',null,null,'ballast'],[D('hull','ballast'),P('ballast',1)],'气泡往上走；浮筒需要先排掉一部分水。','把浮筒接到艇舱正下方，点浮筒中央的阀门，直到里面出现气泡。','浮筒托着艇穿出水面。现在它知道，黑暗里还有谁没找到出口。',{actions:{ballast:F()}})
  ]}
-];
-export const names={
+].map(w=>({...w,pages:[...w.pages,...(advanced[w.id]??[])]}));
+export const names={...newNames,
  town:'邮局小镇',plan:'黄昏的旧海图',cliff:'断崖路',bridge:'桥',window:'旧窗',tower:'灯塔远景',socket:'圆形灯座',glass:'金色镜片',spring:'山坡上的泉眼',water:'出水渠',valve:'弯槽',mill:'水轮',lantern:'旧灯',sky:'夜空',moon:'月影',dock:'旧港口',bay:'水湾',
  seed:'种床',cloud:'温室天顶',rain:'雨槽',bloom:'花床',moth:'飞蛾与花',gear:'大齿轮',cog:'缺齿轮',clockOld:'旧钟',clockNew:'新钟',summit:'雪山上站',wire:'上站缆索',bottom:'低站',rail:'高处轨道',switch:'回程道岔',station:'车棚',shadowDesk:'纸偶桌',cutBird:'鸟纸偶',stage:'戏幕',riverStage:'河上戏幕',catBox:'旧匣',cat:'猫纸偶',fan:'台后风扇',obelisk:'石碑',starWide:'广角星图',starDial:'星盘',compassDesk:'制图桌',constellation:'星线图',northGate:'观测窗',north:'指北薄片',emitter:'声波发射器',receiver:'应答仪',deflect:'反射板',hull:'回声艇',ballast:'浮筒'
 };

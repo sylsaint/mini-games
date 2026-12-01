@@ -77,7 +77,7 @@
  {#if !world}
   <section class="intro">
    <div>
-    <p class="label">THE FOLDED ATLAS <span>／</span> 7 个世界 · 16 道画谜</p>
+    <p class="label">THE FOLDED ATLAS <span>／</span> 7 个世界 · 28 道画谜</p>
     <h1 tabindex="-1" bind:this={heading}>折页之间</h1>
     <p class="deck">拼在一起的不只是图案，也是这些世界里的路、光和时间。打开任意一幅画，看看画框挡住了什么。</p>
    </div>
@@ -101,7 +101,16 @@
    {/each}
   </section>
  {:else}
-  <div class="return"><Button variant="outline" onclick={hall}>‹ 回到画集</Button><span>{world.title}</span></div>
+  <div class="return"><Button variant="outline" onclick={hall}>‹ 回到画集</Button><span>{world.title}</span>
+   <nav aria-label="本卷四关">
+    {#each world.pages as chapterPage, i (chapterPage.id)}
+     {@const done=progress[world.id]?.includes(chapterPage.id)}
+     {@const reachable=i===0||world.pages.slice(0,i).every(p=>progress[world.id]?.includes(p.id))}
+     <button type="button" class="quiet" class:current={index===i} class:done aria-current={index===i?'step':undefined}
+      disabled={!reachable} aria-label={'第 '+(i+1)+' 关：'+chapterPage.title} onclick={()=>{if(i!==index)void chapter(world,i);}}>{done?'✓ ':''}{i+1}</button>
+    {/each}
+   </nav>
+  </div>
   <div class="play">
    <section class="playcopy" aria-label="故事与提示">
     <p class="label">{world.title} <span>／</span> {index+1} / {world.pages.length}</p>
@@ -160,6 +169,7 @@
  .folio{display:flex;flex-direction:column;padding:13px;gap:6px;border-top:2px solid var(--ink)}.folio .label,.count{color:var(--ink)}.folio strong{font:650 clamp(19px,2.5vw,25px) "Songti SC","Noto Serif CJK SC",serif;color:#fff0d6}
  .hook{font-size:12px;color:#decaad;line-height:1.5}.count{font-size:12px;font-weight:650;display:flex;justify-content:space-between;margin-top:3px}
  .return{display:flex;gap:10px;align-items:center;margin:17px 0 13px;font-size:12px;color:#e9c891}.play{display:grid;grid-template-columns:minmax(0,580px) minmax(0,1fr);gap:clamp(20px,5vw,66px);align-items:start}.playcopy{grid-column:2;grid-row:1;align-self:center}.canvas{grid-column:1;grid-row:1;min-width:0}
+ .return nav{display:flex;gap:5px;margin-inline-start:auto}.return nav button{min-width:31px;min-height:34px;padding:3px 6px;border-radius:6px}.return nav button:disabled{opacity:.37;cursor:default}.return nav .current{border-color:#f5d19c;background:#e3ba86;color:#203136}.return nav .done:not(.current){border-color:#a4b993;color:#d0dfb6}
  .playcopy h1{font-size:clamp(27px,4.5vw,47px);letter-spacing:.06em}.line{margin:10px 0 18px}.controls{display:flex;gap:7px;flex-wrap:wrap;font-size:13px}
  .worlds :global(.yoyo-button){background:#edc897;color:#17292a;min-height:40px;font-weight:600}.worlds :global(.yoyo-button.outline){background:#213a3f;color:#fff0d1;border-color:#a88e6879;font-weight:500}
  .worlds :global(.yoyo-button.outline[aria-pressed="true"]){border-color:#ffdb9f}

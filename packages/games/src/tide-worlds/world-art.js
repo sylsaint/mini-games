@@ -1,3 +1,4 @@
+import {advancedPicture} from './advanced-art.js';
 import {tideArt} from './tide-art.js';
 const I='#253935',G='#f8d28b',L='#ecdbb5';
 const path=(d,fill,stroke=I,w=2)=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"/>';
@@ -46,6 +47,7 @@ const styles={
  emitter:[blue,dark],receiver:[blue,dark],deflect:[blue,dark],hull:[blue,dark],ballast:[blue,dark]
 };
 export function picture(id,n=0,solved=false){
+ const extra=advancedPicture(id,n,solved);if(extra)return extra;
  if(id==='cutBird')return full(bird(n)+line('M24 225h67m74 0h67','#d8a885',1));
  if(id==='cat')return full(cat());
  if(id==='north')return full(dot(128,128,68,'#534f74a0','#e4b07e',3)+line('M128 69v118m-59 -59h118','#ffce89',1.8)+star(128,128,2.4));

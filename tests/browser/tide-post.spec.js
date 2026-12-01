@@ -85,3 +85,18 @@ test('sound is opt-in and the actual playing score follows the selected scene',a
  expect(await page.evaluate(()=>window.foldedContexts[0].notes)).toBe(stopped);
  expect(errors).toEqual([]);
 });
+
+test('an existing two-chapter save continues into the new third chapter without hiding replay',async({page})=>{
+ await page.addInitScript(()=>localStorage.setItem('yoyo-folded-worlds-v1','{"garden":["rain","moth"]}'));
+ await page.goto(path);
+ await expect(page.locator('[data-ready="true"]')).toBeVisible();
+ await expect(page.locator('[data-world="garden"]')).toContainText('续读 2/4');
+ await page.locator('[data-world="garden"]').click();
+ await expect(page.getByRole('heading',{name:'引水到根'})).toBeVisible();
+ await expect(page.getByRole('button',{name:/第 4 关/})).toBeDisabled();
+ await page.getByRole('button',{name:/第 1 关/}).click();
+ await expect(page.getByRole('heading',{name:'一场倒着放的雨'})).toBeVisible();
+ await page.getByRole('button',{name:/第 3 关/}).click();
+ await expect(page.getByRole('heading',{name:'引水到根'})).toBeVisible();
+ await expect(page.getByRole('button',{name:/第 2 关/})).toBeEnabled();
+});

@@ -19,8 +19,15 @@ export function action(page,old,event) {
   const t=page.actions[a];
   if(!t)return out(old,'这幅画可以移动。看看边缘与别的画有没有联系。');
   if(!event.keyboard&&Math.hypot(event.x-t.x,event.y-t.y)>t.r)return out(old,'这里还是远景。看看画中显眼的细节。');
+  if(t.requires&&!t.requires.every(rule=>match(s,rule)))return out(old,t.blocked??'还需要接通另一幅画。');
   if(t.to){s.tiles[i]=t.to;s.returnTo[t.to]=a;return check(page,s,'画里的细节成了一张新画。');}
-  s.phase[a]=((s.phase[a]??0)+1)%t.cycle;return check(page,s,t.cycle===2?'画里的机关变了。':'机关转了一格。');
+  s.phase[a]=((s.phase[a]??0)+1)%t.cycle;
+  if(t.couple&&s.tiles.includes(t.couple)){
+   const delta=t.delta??1;
+   s.phase[t.couple]=((s.phase[t.couple]??0)+delta+t.cycle)%t.cycle;
+   return check(page,s,delta<0?'两轮咬合，一正一反。':'相邻的机关跟着转了。');
+  }
+  return check(page,s,t.cycle===2?'画里的机关变了。':'机关转了一格。');
  }
  if(event.kind==='back'&&s.returnTo[a]&&!s.removed.includes(a)){s.tiles[i]=s.returnTo[a];return check(page,s,'回到远景。');}
  if(event.kind!=='move'||i===j||j<0||j>3||!Number.isInteger(j))return out(old,'');

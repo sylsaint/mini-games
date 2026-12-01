@@ -33,3 +33,30 @@ export const solutions={
   [m(3,2),p(2)]
  ]
 };
+const advancedSolutions={
+ garden:[
+  [m(3,0),m(2,1),p(1),p(1),p(3)],
+  [m(3,0),p(0),m(3,2),m(2,1)]
+ ],
+ clock:[
+  [m(2,1),m(3,1),p(0),p(3)],
+  [m(2,0),p(0),m(2,3),m(3,1)]
+ ],
+ snow:[
+  [m(2,0),m(3,1),m(3,2),p(1),p(1),p(3),p(3),p(3)],
+  [m(3,2),p(2),p(0),m(1,3),m(3,0)]
+ ],
+ shadow:[
+  [m(1,3),m(0,1),p(1),m(1,2)],
+  [m(1,0),m(2,1),p(0),p(1),p(1),m(2,3),m(3,1)]
+ ],
+ desert:[
+  [m(3,0),m(3,1),m(2,3),p(0),p(1),p(1),p(1),p(3)],
+  [m(1,0),p(0),p(0),m(1,3),m(3,2)]
+ ],
+ deep:[
+  [m(1,0),m(2,1),p(1),p(1),p(3),p(3),p(3),p(0)],
+  [m(2,0),p(0),p(1),m(2,3),m(3,1)]
+ ]
+};
+for(const [id,steps] of Object.entries(advancedSolutions))solutions[id].push(...steps);

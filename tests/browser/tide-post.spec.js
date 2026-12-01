@@ -1,58 +1,53 @@
-import { test, expect } from '@playwright/test';
+import {test,expect} from '@playwright/test';
+import {worlds} from '../../packages/games/src/tide-worlds/levels.js';
+import {solutions} from '../../packages/games/src/tide-worlds/solutions.fixture.js';
+const path='/games/tide-post/';
 
-test('Tide Post from the lobby: all four chapters respond to the pictures and save completion', async ({ page }) => {
-  const errors = [];
-  page.on('pageerror', err => errors.push(err.message));
-  await page.goto('/');
-  await page.getByRole('link', { name: /潮汐邮局/ }).click();
-  await expect(page).toHaveURL(/\/games\/tide-post\/(?:index\.html)?$/);
-  await page.getByRole('button', { name: '开始投递' }).click();
-  const cell = i => page.locator(`[data-cell="${i}"]`);
-  const tile = i => cell(i).locator('.tile');
-  const look = async (i, x, y) => {
-    const b = await tile(i).boundingBox();
-    await tile(i).click({ position: { x: b.width * x, y: b.height * y } });
-  };
-  const place = async (i, j) => {
-    const toggle = page.locator('#clickMove');
-    if (await toggle.getAttribute('aria-pressed') === 'false') await toggle.click();
-    await tile(i).click();
-    await tile(j).click();
-    if (await page.locator('#clickMove').count()) await page.locator('#clickMove').click();
-  };
-  const next = () => page.locator('#next').click();
-  await look(0, .38, .81);
-  await look(3, .56, .46);
-  await place(3, 2);
-  await expect(page.locator('#next')).toHaveCount(0);
-  await page.locator('#undo').click();
-  await place(3, 1);
-  await expect(page.locator('#status')).toContainText('海鸟');
-  await next();
-  await look(3, .60, .43);
-  await place(0, 1);
-  await expect(tile(0)).toHaveAccessibleName('旧窗');
-  await place(1, 3);
-  await next();
-  await look(0, .50, .70);
-  await place(1, 3);
-  await place(2, 1);
-  await look(1, .5, .5);
-  await expect(page.locator('#next')).toHaveCount(0);
-  await look(1, .5, .5);
-  await expect(page.locator('.flow')).toHaveCount(3);
-  await next();
-  await look(1, .42, .74);
-  await place(1, 0);
-  await look(2, .52, .76);
-  await place(0, 2);
-  await expect(page.locator('#next')).toHaveCount(0);
-  await place(2, 3);
-  await place(0, 3);
-  await next();
-  await expect(page.getByRole('heading', { name: '此信已达' })).toBeVisible();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+for(const w of worlds){
+ test('folded atlas plays both the art and the ending: '+w.id,async({page})=>{
+  test.setTimeout(45_000);
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(path);
+  await expect(page.locator('[data-ready="true"]')).toBeVisible();
+  await page.locator('[data-world="'+w.id+'"]').click();
+  const bySlot=i=>page.locator('[data-slot="'+i+'"]');
+  const mode=page.getByRole('button',{name:/点选移动/});
+  async function setMode(on){
+   if((await mode.getAttribute('aria-pressed'))!==String(on))await mode.click();
+  }
+  for(const [index,p] of w.pages.entries()){
+   await expect(page.getByRole('heading',{name:p.title})).toBeVisible();
+   for(const e of solutions[w.id][index]){
+    if(e.kind==='tap'){
+     await setMode(false);
+     const piece=bySlot(e.i).locator('.piece');
+     const box=await piece.boundingBox();
+     await piece.click({position:{x:e.x*box.width/256,y:e.y*box.height/256}});
+    }else{
+     await setMode(true);
+     await bySlot(e.i).locator('.piece').click();
+     await bySlot(e.j).locator('button').first().click();
+    }
+   }
+   await expect(page.getByRole('status').last()).toHaveText('已解开 '+p.title);
+   await page.getByRole('button',{name:index===w.pages.length-1?'收下印记，回到画集':'翻下一页'}).click();
+  }
   await page.reload();
-  await expect(page.getByRole('button', { name: '继续投递' })).toBeVisible();
+  await expect(page.locator('[data-world="'+w.id+'"]')).toContainText('已读完');
+  await expect(page.getByLabel('已集齐 1 枚世界印记')).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   expect(errors).toEqual([]);
+ });
+}
+test('portal preserves the public path and migrates original chapter progress',async({page,request})=>{
+ await page.addInitScript(()=>localStorage.setItem('tide-post-original-v1','{"unlocked":2}'));
+ await page.goto('/');
+ await page.getByRole('link',{name:/折页之间/}).click();
+ await expect(page).toHaveURL(/\/games\/tide-post\/(?:index\.html)?$/);
+ await expect(page.getByRole('heading',{name:'折页之间'})).toBeVisible();
+ await expect(page.locator('[data-world]')).toHaveCount(7);
+ await expect(page.locator('[data-world="tide"]')).toContainText('续读 2/4');
+ await page.locator('[data-world="tide"]').click();
+ await expect(page.getByRole('heading',{name:'让溪水拐弯'})).toBeVisible();
+ expect((await request.get('/games/tide-post/offline.html')).ok()).toBe(true);
 });

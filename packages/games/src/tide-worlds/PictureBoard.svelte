@@ -66,11 +66,11 @@
 </div>
 {#if ghost}<div class="ghost" style:left={ghost.x+'px'} style:top={ghost.y+'px'} style:width={ghost.w+'px'} aria-hidden="true">{@html ghost.art}</div>{/if}
 <style>
- .grid{width:100%;aspect-ratio:1;display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));gap:5px;background:#101d22;border:1px solid #c5a2749e;padding:6px;border-radius:9px;isolation:isolate}
- .slot{position:relative;min-width:0;min-height:0;border:1px dashed #bba27850;background:repeating-linear-gradient(45deg,#ffffff04 0 1px,transparent 1px 7px)}
+ .grid{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;background:#101d22;border:1px solid #c5a2749e;padding:6px;border-radius:9px;isolation:isolate}
+ .slot{position:relative;aspect-ratio:1;min-width:0;min-height:0;border:1px dashed #bba27850;background:repeating-linear-gradient(45deg,#ffffff04 0 1px,transparent 1px 7px)}
  .slot.over{outline:2px solid var(--world,#f3c889)}
  button{font:inherit;color:inherit}
- .piece,.empty{touch-action:none;position:relative;display:block;border:0;padding:0;width:100%;height:100%;background:none;overflow:hidden}
+ .piece,.empty{touch-action:none;position:absolute;inset:0;display:block;border:0;padding:0;width:100%;height:100%;background:none;overflow:hidden}
  .piece{cursor:grab;user-select:none;-webkit-user-select:none}
  .piece:focus-visible,.empty:focus-visible,.piece.picked{outline:3px solid #ffe1a7;outline-offset:-3px}
  .piece.source{opacity:.4}.solved .piece{cursor:default}.empty{color:#bb9b6d90;font-size:24px;cursor:pointer;touch-action:manipulation}.empty[tabindex="-1"]{cursor:default}

@@ -15,3 +15,6 @@ await cp(path.join(root,'games/twenty-four/index.html'),path.join(out,'games/twe
 
 // The original single-file puzzle also runs offline; keep the previous standalone edition as an optional offline copy.
 await cp(path.join(root, 'games/tide-post/index.html'), path.join(out, 'games/tide-post/offline.html'));
+
+// This standalone game is served directly alongside the Svelte game routes.
+await cp(path.join(root, 'games/bear-spelling/index.html'), path.join(out, 'games/bear-spelling/index.html'));

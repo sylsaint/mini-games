@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>小熊点灯船 · 四年级上册英语</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6ee;color:#173e50;font:16px/1.55 "PingFang SC","Microsoft YaHei",sans-serif;--ink:#173e50;--jade:#086c6b}
+button,select,input,textarea{font:inherit;color:inherit}button,select{border:1.5px solid #c3d9d5;border-radius:15px;background:#fff;cursor:pointer;font-weight:650;padding:11px 17px;min-height:46px;touch-action:manipulation}
+button:hover{background:#edf9f5}button:active{transform:translateY(2px)}:focus-visible{outline:3px solid #ec992d;outline-offset:3px}
+button:disabled{opacity:.47;cursor:default}h1,h2,h3,p{margin:0}h2{font-size:23px}h3{font-size:17px}small,.small,footer{font-size:14px;color:#466675}strong,b{font-weight:750}
+main,header,footer{width:min(940px,94%);margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:19px 2px 15px}header b{font-size:18px}header button,.thin{font-size:14px;min-height:38px;padding:7px 13px}header button{background:#fff9}
+.wrap{flex-wrap:wrap}.stack{display:grid;gap:14px}.grow{flex:1}.primary{background:#076965;color:white;border:0;box-shadow:0 4px #034c50;font-size:18px;padding:13px 22px}.primary:hover{background:#0b7771}
+.gold{background:#ffce62;box-shadow:0 4px #daa141;border:0;color:#43341c}.gold:hover{background:#ffdb87}.pale{background:#e2f5ed;border-color:#b1d9cc;color:#115d56}
+.panel,.sea{border-radius:26px;overflow:hidden;box-shadow:0 4px 0 #23494d0a;border:1px solid #dbe6de;background:white}
+.panel{padding:23px 27px}.sea{position:relative;background:#c1eced;border:0}.sea svg{display:block;width:100%}.title{position:absolute;left:5%;top:5%;pointer-events:none}.title h1{font-size:clamp(29px,4.6vw,46px);line-height:1.3;letter-spacing:2px;color:#103f51}.title p{margin-top:2px;font-weight:600;font-size:clamp(13px,1.55vw,16px)}
+.homegrid{display:grid;grid-template-columns:1.45fr 1fr;gap:14px}
+.setup{display:grid;grid-template-columns:1fr 1fr;gap:13px}label{display:grid;gap:5px;font-size:14px;font-weight:600}
+select{min-width:0;width:100%;padding:10px 8px;font-size:16px;background:#fafcf9}
+footer{padding:18px 4px 28px;font-size:13px}
+.badge{display:inline-flex;align-items:center;gap:7px;background:#eff4ef;color:#30545a;padding:6px 12px;border-radius:30px;font-size:14px;font-weight:650}.badge.won{background:#fff3cb;color:#744e12}
+.badge i{font:normal bold 19px Arial;color:#74928f}.badge.won i{color:#bd7306}
+#boat{transition:transform .85s ease-in-out}.bob{animation:bob 3s ease-in-out infinite;transform-origin:0 0}.glint{animation:twinkle 2.7s alternate infinite}.drift{animation:drift 7s ease-in-out alternate infinite}.flash{animation:twinkle 1.5s ease alternate infinite}
+@keyframes drift{to{transform:translateX(17px)}}@keyframes bob{50%{transform:translateY(-4px) rotate(-2deg)}}@keyframes twinkle{to{opacity:.35}}
+.play .sea svg{margin-top:-4%}.play .sea{margin-bottom:14px}.quiz{text-align:center;padding:18px 24px 24px}.question{font-size:clamp(23px,4vw,32px);line-height:1.35;margin:14px 0 16px;letter-spacing:.5px}
+.center{justify-content:center}.entry{margin:auto;max-width:620px}.entry input{flex:1;min-width:0;width:100%;padding:12px;font:bold 25px/1.2 Arial;text-align:center;border-radius:16px;border:2px solid #90baba;background:#f9fcfa;caret-color:#19766c}.entry input::placeholder{font:normal 17px "PingFang SC",sans-serif;color:#657d81}
+.entry input:focus{outline:3px solid #dbf0e7;border-color:#107974}
+.text{background:none;border:none;text-decoration:underline;text-underline-offset:4px;color:#47616b;font-weight:500;padding:6px}
+.note{background:#fff6df;color:#79511c;padding:11px 17px;border-radius:16px;font-size:15px}.correct{color:#096857;background:#e4f7ed}
+.answer{font:bold 28px/1.4 Arial;overflow-wrap:anywhere;letter-spacing:1px}mark{color:#aa4215;background:#ffe1b9;border-radius:6px}
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.tiles button{min-width:38px;min-height:42px;padding:5px 9px;font:bold 21px Arial;box-shadow:0 3px #d4e6e0;border-radius:10px}
+.tiles button:disabled{opacity:.22}.tiles .oops{background:#ffe7cf;border-color:#de804c}
+#spelled{font:bold 23px/1.4 Arial;min-height:34px;white-space:pre-wrap;letter-spacing:2px;color:#086c6b;overflow-wrap:anywhere}
+.progress{height:8px;background:#e0eee9;border-radius:8px;overflow:hidden}.progress div{height:100%;background:#229683;transition:width .5s}
+.item{padding:10px 0;border-bottom:1px solid #e7eee9}.item:last-child{border:0}.muted{color:#526e77;font-size:14px}textarea{padding:11px 15px;border-radius:14px;border:2px solid #9cbab5;width:100%;resize:vertical}
+input[type=checkbox]{width:20px;height:20px;accent-color:#086c6b}dialog{width:min(92%,510px);border:0;border-radius:22px;padding:24px;color:inherit}dialog::backdrop{background:#092f46a6}dialog p{margin:12px 0}dialog button{width:100%}
+.stars{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.stars span{font-size:37px;color:#da8b13;display:inline-block;animation:bob 2s ease infinite}.stars span.shell{color:#469698}
+.confetti{position:fixed;z-index:9;pointer-events:none;animation:fall 1.6s ease-in forwards;top:-26px}@keyframes fall{to{transform:translate(32px,105vh) rotate(430deg)}}
+@media(max-width:700px){header{padding:11px 2px}header b{font-size:16px}.hide{display:none}.homegrid{grid-template-columns:1fr}.panel{padding:17px}.panel,.sea{border-radius:20px}.stack,.homegrid{gap:11px}.sea svg{height:clamp(176px,41vw,242px);width:100%}.title{top:6%}.title p{font-size:13px;white-space:nowrap;margin-top:1px}.title h1{font-size:27px}.play .sea svg{height:clamp(119px,29vw,184px);margin-top:0}.quiz{padding:14px}.row{gap:7px}.entry{flex-wrap:wrap}.entry input{flex-basis:100%;font-size:23px}.entry button{width:100%;padding:10px}.badge{font-size:13px;padding:5px 9px}button{padding:10px 11px}.question{margin:12px 0}.setup{gap:8px}footer{font-size:12px}.mobileSmall{font-size:14px}h2{font-size:21px}}
+@media(max-width:520px){.sea svg{height:165px}.sea:has(.title) .ratio{transform:scale(1.07,.76)}.sea:has(.title) .sun{transform:translate(618px,90px) scale(1,.69) translate(-618px,-90px)}.title p{font-size:12px}.play .sea .ratio{transform:scale(1.07,.98)}}
+@media(max-height:600px){.play .sea{display:none}header{padding:6px}.quiz{padding:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.confetti{display:none}}
+</style></head>
+<body>
+<header><b>⚓ 小熊点灯船 <span class="hide small">　沪教版（深圳）· 四年级上册</span></b><div class="row"><button id="back" onclick="home()">回港</button><button onclick="guide.showModal()">玩法</button></div></header>
+<main id="app"></main>
+<footer><span id="storage">进度保存在本机当前浏览器</span><a href="/learning/english/" style="color:inherit">返回英语小世界</a></footer>
+<dialog id="guide"><h2>和小熊一起点亮灯塔</h2>
+<p>看中文，用英文键盘拼写，按回车提交。每掌握一项，小船就前进一步。集齐一个单元的全部词句，就能点亮它的星星。</p>
+<p>写错或看过答案的词会留在错词本。先点字母拼好，再隔几题独立默写。连续写对两次才算过关，再错就重新计数。只剩一题时，先数星星再默写。</p>
+<p>游戏只检查拼写和分词，忽略大小写与句末标点。纸上默写时也请检查大小写和标点。点击「听读」可用设备的英文语音。</p>
+<p>点「回港」随时休息。过 24 小时回来，还能复测学会的错词。请用同一浏览器打开原文件，换设备或清除浏览器数据会丢失进度。</p>
+<small>本册第一单元为 Where do people live?，含 98 个单词、25 个短语和 5 个常用句。</small>
+<p><button onclick="guide.close()" class="primary">知道了</button></p></dialog>
+<script>
+'use strict';
+const words=[{"u": 5, "en": "snow", "cn": "雪，下雪", "k": "单词", "id": 1}, {"u": 4, "en": "a bar of chocolate", "cn": "一块巧克力", "k": "短语", "id": 2}, {"u": 1, "en": "street", "cn": "街道，大街", "k": "单词", "id": 3}, {"u": 6, "en": "amazing", "cn": "令人惊叹的", "k": "单词", "id": 4}, {"u": 7, "en": "car", "cn": "小汽车", "k": "单词", "id": 5}, {"u": 4, "en": "a bag of rice", "cn": "一袋大米", "k": "短语", "id": 6}, {"u": 4, "en": "water", "cn": "水，给……浇水", "k": "单词", "id": 7}, {"u": 3, "en": "plus", "cn": "加，加号", "k": "单词", "id": 8}, {"u": 2, "en": "safe", "cn": "安全的", "k": "单词", "id": 9}, {"u": 2, "en": "honeybee", "cn": "蜜蜂（合成词）", "k": "单词", "id": 10}, {"u": 2, "en": "make honey", "cn": "酿蜜", "k": "短语", "id": 11}, {"u": 5, "en": "fall", "cn": "落下，掉落", "k": "单词", "id": 12}, {"u": 7, "en": "left", "cn": "左边", "k": "单词", "id": 13}, {"u": 8, "en": "tidy up", "cn": "收拾，整理", "k": "短语", "id": 14}, {"u": 8, "en": "watch", "cn": "观看（如看电视）", "k": "单词", "id": 15}, {"u": 7, "en": "first", "cn": "首先，第一", "k": "单词", "id": 16}, {"u": 5, "en": "often", "cn": "经常", "k": "单词", "id": 17}, {"u": 3, "en": "how many", "cn": "多少（问可数物的数量）", "k": "短语", "id": 18}, {"u": 7, "en": "late", "cn": "迟到的，晚的", "k": "单词", "id": 19}, {"u": 8, "en": "work", "cn": "工作", "k": "单词", "id": 20}, {"u": 7, "en": "wait", "cn": "等待，等候", "k": "单词", "id": 21}, {"u": 4, "en": "All right.", "cn": "好的，行。", "k": "句子", "id": 22}, {"u": 2, "en": "tree hole", "cn": "树洞", "k": "短语", "id": 23}, {"u": 2, "en": "under", "cn": "在……下面", "k": "单词", "id": 24}, {"u": 3, "en": "count", "cn": "数数", "k": "单词", "id": 25}, {"u": 7, "en": "should", "cn": "应该", "k": "单词", "id": 26}, {"u": 8, "en": "do tai chi", "cn": "打太极拳", "k": "短语", "id": 27}, {"u": 7, "en": "sorry", "cn": "对不起，抱歉的", "k": "单词", "id": 28}, {"u": 4, "en": "each", "cn": "每个，各自", "k": "单词", "id": 29}, {"u": 1, "en": "house", "cn": "房子，住宅", "k": "单词", "id": 30}, {"u": 6, "en": "root", "cn": "植物的根", "k": "单词", "id": 31}, {"u": 1, "en": "building", "cn": "楼房，建筑物", "k": "单词", "id": 32}, {"u": 2, "en": "nest", "cn": "鸟巢", "k": "单词", "id": 33}, {"u": 7, "en": "skate", "cn": "滑行，滑滑板", "k": "单词", "id": 34}, {"u": 6, "en": "tall", "cn": "高的（形容人或树）", "k": "单词", "id": 35}, {"u": 7, "en": "road", "cn": "马路，公路", "k": "单词", "id": 36}, {"u": 2, "en": "snake", "cn": "蛇", "k": "单词", "id": 37}, {"u": 4, "en": "shopping list", "cn": "购物清单", "k": "短语", "id": 38}, {"u": 5, "en": "get", "cn": "变得（如天气变暖）", "k": "单词", "id": 39}, {"u": 4, "en": "need", "cn": "需要", "k": "单词", "id": 40}, {"u": 4, "en": "supermarket", "cn": "超市", "k": "单词", "id": 41}, {"u": 4, "en": "share", "cn": "分享", "k": "单词", "id": 42}, {"u": 4, "en": "What would you like?", "cn": "你想要什么？", "k": "句子", "id": 43}, {"u": 8, "en": "vlog", "cn": "视频博客（缩写）", "k": "单词", "id": 44}, {"u": 3, "en": "even numbers", "cn": "偶数（复数）", "k": "短语", "id": 45}, {"u": 2, "en": "eagle", "cn": "鹰", "k": "单词", "id": 46}, {"u": 1, "en": "country", "cn": "乡村，乡下", "k": "单词", "id": 47}, {"u": 5, "en": "warm", "cn": "暖和的", "k": "单词", "id": 48}, {"u": 5, "en": "begin", "cn": "开始（与结束相对）", "k": "单词", "id": 49}, {"u": 6, "en": "round", "cn": "圆形的", "k": "单词", "id": 50}, {"u": 6, "en": "leaf", "cn": "叶子（单数）", "k": "单词", "id": 51}, {"u": 5, "en": "parent", "cn": "父亲或母亲（其中一人）", "k": "单词", "id": 52}, {"u": 5, "en": "cold", "cn": "寒冷的", "k": "单词", "id": 53}, {"u": 4, "en": "still", "cn": "仍然，还", "k": "单词", "id": 54}, {"u": 4, "en": "team", "cn": "队，组", "k": "单词", "id": 55}, {"u": 1, "en": "farm", "cn": "农场", "k": "单词", "id": 56}, {"u": 6, "en": "put", "cn": "放，放置", "k": "单词", "id": 57}, {"u": 8, "en": "always", "cn": "总是，一直", "k": "单词", "id": 58}, {"u": 2, "en": "hive", "cn": "蜂巢", "k": "单词", "id": 59}, {"u": 3, "en": "equal", "cn": "等于（动词原形）", "k": "单词", "id": 60}, {"u": 1, "en": "flat", "cn": "公寓，单元房", "k": "单词", "id": 61}, {"u": 1, "en": "all kinds of", "cn": "各种各样的", "k": "短语", "id": 62}, {"u": 3, "en": "say", "cn": "说，说出", "k": "单词", "id": 63}, {"u": 4, "en": "win", "cn": "赢，获胜", "k": "单词", "id": 64}, {"u": 5, "en": "winter", "cn": "冬天", "k": "单词", "id": 65}, {"u": 6, "en": "seed", "cn": "种子", "k": "单词", "id": 66}, {"u": 4, "en": "faster", "cn": "更快", "k": "单词", "id": 67}, {"u": 2, "en": "owl", "cn": "猫头鹰", "k": "单词", "id": 68}, {"u": 1, "en": "quiet", "cn": "安静的", "k": "单词", "id": 69}, {"u": 5, "en": "grow", "cn": "生长，长大", "k": "单词", "id": 70}, {"u": 7, "en": "Hurry up!", "cn": "快点儿！", "k": "句子", "id": 71}, {"u": 4, "en": "sell", "cn": "卖，出售", "k": "单词", "id": 72}, {"u": 4, "en": "Here they are.", "cn": "它们在这儿。", "k": "句子", "id": 73}, {"u": 1, "en": "city", "cn": "城市", "k": "单词", "id": 74}, {"u": 4, "en": "how much", "cn": "多少钱（问价格）", "k": "短语", "id": 75}, {"u": 1, "en": "live", "cn": "居住", "k": "单词", "id": 76}, {"u": 2, "en": "their", "cn": "他们的，它们的", "k": "单词", "id": 77}, {"u": 6, "en": "plant", "cn": "植物", "k": "单词", "id": 78}, {"u": 3, "en": "use", "cn": "使用", "k": "单词", "id": 79}, {"u": 6, "en": "oil", "cn": "食用油", "k": "单词", "id": 80}, {"u": 7, "en": "green light", "cn": "绿灯", "k": "短语", "id": 81}, {"u": 4, "en": "buy", "cn": "买，购买", "k": "单词", "id": 82}, {"u": 3, "en": "every day", "cn": "每天", "k": "短语", "id": 83}, {"u": 2, "en": "there", "cn": "在那里", "k": "单词", "id": 84}, {"u": 5, "en": "autumn", "cn": "秋天（英式说法）", "k": "单词", "id": 85}, {"u": 8, "en": "go for a walk", "cn": "去散步", "k": "短语", "id": 86}, {"u": 5, "en": "cool", "cn": "凉爽的", "k": "单词", "id": 87}, {"u": 4, "en": "bread", "cn": "面包", "k": "单词", "id": 88}, {"u": 1, "en": "many", "cn": "许多（修饰可数名词）", "k": "单词", "id": 89}, {"u": 1, "en": "people", "cn": "人们", "k": "单词", "id": 90}, {"u": 6, "en": "fruit", "cn": "水果，果实", "k": "单词", "id": 91}, {"u": 4, "en": "a box of eggs", "cn": "一盒鸡蛋", "k": "短语", "id": 92}, {"u": 5, "en": "usually", "cn": "通常", "k": "单词", "id": 93}, {"u": 8, "en": "do exercise", "cn": "做运动，锻炼", "k": "短语", "id": 94}, {"u": 7, "en": "Mr", "cn": "先生（姓氏前的缩写）", "k": "单词", "id": 95}, {"u": 3, "en": "minus", "cn": "减，减号", "k": "单词", "id": 96}, {"u": 5, "en": "summer", "cn": "夏天", "k": "单词", "id": 97}, {"u": 7, "en": "right", "cn": "右边", "k": "单词", "id": 98}, {"u": 3, "en": "thing", "cn": "东西，事物", "k": "单词", "id": 99}, {"u": 4, "en": "a bottle of juice", "cn": "一瓶果汁", "k": "短语", "id": 100}, {"u": 8, "en": "go shopping", "cn": "去购物", "k": "短语", "id": 101}, {"u": 8, "en": "do gardening", "cn": "做园艺活", "k": "短语", "id": 102}, {"u": 1, "en": "a lot of", "cn": "大量的，许多", "k": "短语", "id": 103}, {"u": 6, "en": "sunflower", "cn": "向日葵", "k": "单词", "id": 104}, {"u": 5, "en": "year", "cn": "年，一年", "k": "单词", "id": 105}, {"u": 5, "en": "spring", "cn": "春天", "k": "单词", "id": 106}, {"u": 7, "en": "Good job!", "cn": "干得好！", "k": "句子", "id": 107}, {"u": 2, "en": "at night", "cn": "在夜里", "k": "短语", "id": 108}, {"u": 6, "en": "flower", "cn": "花，花朵", "k": "单词", "id": 109}, {"u": 4, "en": "candy", "cn": "糖果", "k": "单词", "id": 110}, {"u": 8, "en": "do housework", "cn": "做家务", "k": "短语", "id": 111}, {"u": 1, "en": "place", "cn": "地方，地点", "k": "单词", "id": 112}, {"u": 5, "en": "hot", "cn": "炎热的", "k": "单词", "id": 113}, {"u": 5, "en": "then", "cn": "然后，接着", "k": "单词", "id": 114}, {"u": 5, "en": "turn", "cn": "变成（如树叶变黄）", "k": "单词", "id": 115}, {"u": 7, "en": "red light", "cn": "红灯", "k": "短语", "id": 116}, {"u": 8, "en": "week", "cn": "一周，星期", "k": "单词", "id": 117}, {"u": 5, "en": "season", "cn": "季节", "k": "单词", "id": 118}, {"u": 5, "en": "after", "cn": "在……之后", "k": "单词", "id": 119}, {"u": 3, "en": "odd numbers", "cn": "奇数（复数）", "k": "短语", "id": 120}, {"u": 8, "en": "grandparent", "cn": "祖父母或外祖父母中的一位", "k": "单词", "id": 121}, {"u": 8, "en": "use the internet", "cn": "使用互联网", "k": "短语", "id": 122}, {"u": 3, "en": "help", "cn": "帮助", "k": "单词", "id": 123}, {"u": 7, "en": "way", "cn": "路线，去某地的路", "k": "单词", "id": 124}, {"u": 7, "en": "cross", "cn": "横穿（马路）", "k": "单词", "id": 125}, {"u": 6, "en": "soil", "cn": "土壤，泥土", "k": "单词", "id": 126}, {"u": 3, "en": "answer", "cn": "答案，回答", "k": "单词", "id": 127}, {"u": 7, "en": "kid", "cn": "小孩（口语）", "k": "单词", "id": 128}];
+const $=id=>document.getElementById(id), app=$('app'), get=id=>words[id-1];
+const key='bear-lighthouse.4a.v1', topics=['家园','动物','数字','购物','四季','植物','交通','生活'];
+let db={records:{},trip:null,trips:0,unit:0,kind:'全部',size:8};
+const warn=()=>{$('storage').textContent='浏览器未允许保存，请在本次练完';$('storage').style.color='#a34017'};
+try{Object.assign(db,JSON.parse(localStorage.getItem(key)||'{}'))}catch{warn()}
+function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{warn()}}
+const R=id=>db.records[id]||{}, wrong=()=>words.filter(w=>R(w.id).weak), learned=()=>words.filter(w=>R(w.id).ok), due=()=>learned().filter(w=>R(w.id).due&&R(w.id).due<=Date.now()), num=id=>String(id).padStart(3,'0');
+function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+const escapeText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function sea(f=0,cover=false){
+let sail=113+f*570;
+return `<div class="sea"><svg viewBox="0 0 940 286" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#9ae0ef"/><stop offset="1" stop-color="#fff3cb"/></linearGradient>
+<linearGradient id="water" x2="0" y2="1"><stop stop-color="#3cb6bd"/><stop offset="1" stop-color="#157e93"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#fffdda"/><stop offset="1" stop-color="#ffdda5" stop-opacity="0"/></radialGradient>
+<g id="cloud" fill="#fffdf1"><path d="M0 30Q-4 17 20 16C20 -2 45 -8 55 9C69 3 80 11 81 20Q102 17 102 30Z"/></g>
+<g id="pine"><path stroke="#555a44" stroke-width="4" d="M0 0v-20"/><path fill="#207363" d="M-13 -8L-6 -25H-10L0 -47L10 -25H6L13 -8Z"/><path fill="#409778" d="M0 -47V-8H-13L-6 -25H-10Z"/></g>
+<path id="star" d="M0 -13L4 -5L13 -4L7 3L8 12L0 8L-8 12L-7 3L-13 -4L-4 -5Z"/>
+</defs>
+<path fill="url(#sky)" d="M0 0H940V223H0Z"/>
+<circle cx="618" cy="90" r="117" fill="url(#halo)"/><circle class="sun" cx="618" cy="90" r="44" fill="#fff7cb"/>
+<g class="drift" opacity=".89"><use href="#cloud" transform="translate(412 49) scale(.83)"/><use href="#cloud" transform="translate(537 101) scale(.66)"/><use href="#cloud" transform="translate(837 25) scale(1.23)"/><use href="#cloud" transform="translate(26 134) scale(1.32)"/></g>
+<path d="M0 186Q65 120 161 180Q197 158 230 173Q330 112 425 188Q492 145 554 181Q648 100 738 167L940 143V202H0" fill="#90cfca"/>
+<path d="M0 184Q70 155 122 191Q205 146 306 194Q352 171 394 190Q503 146 623 189Q713 118 801 180L940 122V207H0" fill="#65b5ad"/>
+<path d="M0 193H940V286H0Z" fill="url(#water)"/>
+<g fill="none" stroke="#346575" stroke-width="3.5" stroke-linecap="round"><path d="M492 101q11 -2 16 7q5 -11 16 -11M530 76q8 -1 12 5q2 -8 11 -8M414 133q8 -4 14 3q2 -10 10 -11"/></g>
+<path d="M694 210L722 180L763 177L811 158L940 174V216L813 222Z" fill="#476e6d"/>
+<path d="M699 204Q735 164 772 168Q855 117 940 167V199Q866 191 837 207L751 200Z" fill="#8fbc66"/>
+<use href="#pine" transform="translate(895 166) scale(1.3)"/><use href="#pine" transform="translate(921 174)"/><use href="#pine" transform="translate(757 179) scale(.8)"/>
+<g transform="translate(807 184)">
+<path fill="#fbf7db" d="M-22 0L-13 -99H13L22 0Z"/><path fill="#dc5945" d="M-15 -82H15L17 -61H-17ZM-19 -42H19L21 -22H-21Z"/>
+<path fill="#1b5060" d="M-6 0V-12a6 6 0 0112 0V0ZM-4 -54H4V-46H-4ZM-19 -99H19V-93H-19Z"/>
+<path fill="${f===1?'#fff489':'#ffcb62'}" stroke="#1b5060" stroke-width="4" d="M-13 -99V-118H13V-99Z"/>
+<path fill="#cc503e" d="M-20 -118L0 -136L20 -118Z"/><circle r="4" cy="-136" fill="#28535a"/>
+${f===1?'<path d="M-9 -111L-365 -170V-34L-9 -105Z" class="flash" fill="#fffcaa" opacity=".87"/><circle cy="-109" r="74" fill="url(#halo)"/>':''}
+</g>
+<path d="M844 157H885V187H844Z" fill="#fff2cf"/><path d="M836 159L853 140H875L892 159Z" fill="#d96a48"/><path d="M860 187V167H871V187" fill="#286779"/>
+<g fill="none" stroke-linecap="round"><path d="M0 243Q47 231 95 242T198 242T301 242T404 242T507 242T610 242T713 242T816 242T940 242V286H0" fill="#3ab4b7" opacity=".72"/>
+<path d="M37 261h55m76 -12h41m67 15h26m110 -7h42m74 11h66m38 -16h90m93 9h45M10 212h22m467 -8h49m208 18h42m37 -5h76" stroke="#9ce0d9" stroke-width="4"/>
+<path d="M113 222H695" stroke="#e3ffea" stroke-width="3" stroke-dasharray="3 10"/></g>
+${[1,2,3,4,5,6,7,8].map(i=>'<use href="#star" transform="translate('+(113+i*71)+' 222) scale(.7)" fill="'+(i/8<=f?'#ffd260':'#edfbd8')+'"/>').join('')}
+<g id="boat" style="transform:translate(${sail}px,225px)"><g class="ratio"><g class="bob">
+<path d="M24 -19V-118" stroke="#714e3d" stroke-width="5"/><path d="M27 -117L61 -107L27 -97Z" fill="#e96845"/>
+<path d="M30 -94Q75 -54 69 -28H30Z" fill="#fff8d5"/><path d="M30 -62H58L65 -49H30Z" fill="#ef855c"/>
+<g stroke="#623c2c" stroke-width="3.7" fill="#ce8244">
+<circle cx="-43" cy="-76" r="13"/><circle cx="2" cy="-76" r="13"/>
+<path fill="#f4b767" d="M-53 -52Q-53 -84 -20 -84Q11 -84 13 -53Q14 -30 -18 -30Q-54 -30 -53 -52Z"/>
+<path fill="#1b7485" d="M-43 -15L-39 -36Q-18 -28 0 -36L5 -15Z"/>
+</g>
+<path fill="#fffbea" stroke="#2b5062" stroke-width="3" d="M-45 -86Q-48 -102 -24 -102Q-1 -102 0 -87L-5 -80H-39Z"/><path d="M-41 -83H-5L3 -79H-40Z" fill="#275470"/><circle cx="-22" cy="-91" r="4" fill="#efb63f"/>
+<ellipse cx="-15" cy="-50" rx="15" ry="11" fill="#fff0c6"/><g fill="#392e2a"><circle cx="-32" cy="-60" r="3.6"/><circle cx="0" cy="-60" r="3.6"/><ellipse cx="-15" cy="-54" rx="5" ry="3.5"/></g>
+<path d="M-21 -49Q-15 -42 -9 -49" fill="none" stroke="#503226" stroke-width="2.8" stroke-linecap="round"/>
+<path d="M-68 -20H81Q66 13 39 13H-40Q-60 9 -68 -20Z" fill="#ad4937" stroke="#793b2e" stroke-width="3"/><rect x="-73" y="-26" width="158" height="12" rx="6" fill="#ffc359"/>
+<path d="M-60 -5H68" stroke="#ffe0a1" stroke-width="4"/><circle cx="-39" cy="-27" r="9" fill="#f4b767" stroke="#71412c" stroke-width="2"/>
+<circle cx="22" cy="-8" r="15" stroke="#fff8e6" stroke-width="8" fill="#1d8190"/><circle cx="22" cy="-8" r="15" stroke="#ef7247" stroke-width="8" fill="none" stroke-dasharray="11.78 11.78"/>
+</g></g><path d="M-82 13q10 7 26 0t26 0t26 0t26 0t26 0t26 0" stroke="#c0f7e9" fill="none" stroke-width="5" stroke-linecap="round"/></g>
+</svg>${cover?'<div class="title"><h1>小熊点灯船</h1><p>拼单词，帮小熊点亮灯塔！</p></div>':''}</div>`}
+function page(html,play=false){app.className=play?'play':'stack';app.innerHTML=html;$('back').hidden=!play;scrollTo(0,0)}
+const opts=(list,val)=>list.map(([v,t])=>`<option value="${v}" ${v==val?'selected':''}>${t}</option>`).join('');
+function home(){
+save();let t=db.trip, n=wrong().length, d=due().length;
+page(sea(0,true)+
+(t?`<div class="panel row wrap"><div><h3>${t.name} · 已完成 ${t.total-t.q.length} / ${t.total}</h3><small>新开一轮会替换本轮航程，错词和已学记录保留。</small></div><button class="primary" onclick="play()">继续航行 →</button></div>`:'')+
+`<div class="homegrid">
+<section class="panel stack"><h2>出发去点灯</h2>
+<div class="setup">
+<label>练习范围<select id="unit" onchange="configure()">${opts([[0,'全册乱序'],...topics.map((t,i)=>[i+1,'U'+(i+1)+' · '+t])],db.unit)}</select></label>
+<label>练习内容<select id="kind" onchange="configure()">${opts([['全部','全部词句'],['单词','只练单词'],['其他','短语和句子']],db.kind)}</select></label>
+</div><div class="row"><label class="grow">每轮题数<select id="size" onchange="configure()">${opts([[5,'5 题'],[8,'8 题'],[16,'16 题'],[128,'选中范围全部']],db.size)}</select></label><button class="primary grow" style="align-self:end" id="start" onclick="start()"></button></div>
+<small id="range"></small></section>
+<section class="panel stack"><div class="row"><h2>错词本</h2><b>${n} 项待练</b></div>
+<span class="small">${n?'错词要独立连对两次。点进去看看还差几次。':'写错的词会自动放进来，连续默对两次就过关。'}</span>
+<button class="pale" onclick="book()">${n?'复习错词 →':'查看错词本'}</button>
+${d?`<button class="gold" onclick="begin(due(),'隔天复测')">隔天复测 · ${d} 项</button>`:''}
+<button onclick="paper()">＋ 纸上错题</button>
+</section></div>
+<section class="panel stack"><div class="row"><h3>我的航海图</h3><small>已掌握 ${learned().length} / 128　·　点灯 ${db.trips} 次</small></div>
+<div class="progress"><div style="width:${learned().length/1.28}%"></div></div>
+<div class="row wrap" style="justify-content:flex-start">${topics.map((topic,i)=>{let l=words.filter(w=>w.u==i+1),m=l.filter(w=>R(w.id).ok).length;return `<button class="badge ${m===l.length?'won':''}" onclick="$('unit').value=${i+1};configure();$('unit').focus()"><i>${m===l.length?'★':'☆'}</i>U${i+1} ${topic}　${m}/${l.length}</button>`}).join('')}</div></section>`);configure()
+}
+function configure(){
+ db.unit=+$('unit').value;db.kind=$('kind').value;db.size=+$('size').value;save();let a=pool(),n=Math.min(db.size,a.length);
+ $('start').disabled=!n;$('start').textContent=n?'出发 · '+n+' 题 →':'暂无题目';
+ $('range').textContent=n?'共 '+a.length+' 项，优先抽取错词和没学过的词。':'这个单元只有单词，请更换练习内容。'
+}
+function pool(){return words.filter(w=>(!db.unit||db.unit===w.u)&&(db.kind==='全部'||(db.kind==='单词')===(w.k==='单词')))}
+function start(){
+ const order=w=>R(w.id).weak?0:R(w.id).ok?2:1;
+ begin(shuffle(pool()).sort((a,b)=>order(a)-order(b)).slice(0,db.size),db.unit?'U'+db.unit+' · '+topics[db.unit-1]:'全册乱序')
+}
+function begin(list,name){
+ if(!list.length)return;
+ const q=shuffle(list.map(w=>w.id));db.trip={name,q,total:q.length,bad:[],phase:'ask'};save();play()
+}
+function book(){
+ let list=wrong();
+ page(`<section class="panel stack"><h2>错词本 · ${list.length} 项</h2><p>${list.length?'每个词连续默对两次就毕业。查看答案会重新计数。':'这里暂时没有错词。纸上写错的也能加进来。'}</p>
+ <div class="row wrap">${list.length?`<button class="primary" onclick="begin(wrong().slice(0,8),'错词复习')">复习 ${Math.min(8,list.length)} 项</button>`:''}<button onclick="paper()">＋ 纸上错题</button></div>
+ <div>${list.map(w=>`<div class="item row"><div class="grow"><small>U${w.u} · ${num(w.id)}　${w.k}</small><h3>${w.cn}</h3></div><b>${R(w.id).streak} / 2</b><button class="thin" onclick="begin([get(${w.id})],'单词特训')">单练</button></div>`).join('')}</div>
+ <button onclick="home()">回港</button></section>`,true)
+}
+function paper(){
+ page(`<section class="panel stack"><h2>把纸上错题带上船</h2><p>填入默写单的题号，用空格或逗号隔开。核对中文后再加入。</p>
+ <textarea id="numbers" rows="3" autocomplete="off" placeholder="例如 002，15，67" aria-label="错题号" oninput="preview()"></textarea>
+ <div id="list" aria-live="polite"></div><small>选中的词会从 0 次开始复习，已加入的题号不会重复。</small>
+ <div class="row"><button onclick="home()">返回</button><button id="add" class="primary" disabled onclick="includePaper()">加入并开始</button></div></section>`,true)
+}
+function preview(){
+ const ids=[...new Set($('numbers').value.normalize('NFKC').split(/[\s、,;]+/).filter(Boolean))];
+ const valid=ids.length&&ids.every(s=>/^\d{1,3}$/.test(s)&&+s>=1&&+s<=128);
+ $('add').disabled=!valid;
+ const list=valid?[...new Set(ids.map(Number))].map(get):[];
+ $('list').innerHTML=valid?list.map(w=>`<span class="badge" style="margin:3px">${num(w.id)}　${w.cn}</span>`).join(''):ids.length?'请只填 1 到 128 的题号，用空格或逗号隔开。':'';
+ return list
+}
+function miss(id){db.records[id]={ok:false,weak:true,streak:0}}
+function includePaper(){let list=preview();list.forEach(w=>miss(w.id));begin(list,'纸上错题')}
+function clean(x){return x.normalize('NFKC').trim().replace(/[.!?。]$/,'').trim().replace(/\s+/g,' ').toLowerCase()}
+function speak(id){
+ let notify=()=>{if($('audio'))$('audio').textContent='设备暂时没有可用的英语朗读，可以继续默写。'};
+ try{let u=new SpeechSynthesisUtterance(get(id).en==='Mr'?'Mister':get(id).en);u.lang='en-GB';u.rate=.82;u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))notify()};speechSynthesis.cancel();speechSynthesis.speak(u)}catch{notify()}
+}
+function sound(w){return `<button class="thin" onclick="speak(${w.id})">▷ 听读</button>`}
+function play(){
+ let t=db.trip;if(!t)return home();
+ page(sea(1-t.q.length/t.total)+'<section class="panel quiz" id="quiz" aria-live="polite"></section>',true);
+ render()
+}
+function render(){
+ let t=db.trip,f=1-t.q.length/t.total,w=get(t.q[0]),box=$('quiz');
+ if(!w)return finish();
+ $('boat').style.transform='translate('+(113+570*f)+'px,225px)';
+ let r=R(w.id);
+ box.innerHTML=`<div class="row wrap mobileSmall"><b>${t.name} · ${t.total-t.q.length} / ${t.total}</b><span class="badge">U${w.u} · ${w.k} · ${num(w.id)}</span>${sound(w)}</div>
+ <div class="small" id="audio"></div><h2 class="question">${w.cn}</h2><div id="action" class="stack"></div>`;
+ let a=$('action');
+ if(t.phase==='miss')return repair(w);
+ if(t.phase==='gap')return gap();
+ a.innerHTML=(r.weak?`<div class="note">错词复习　已连对 ${r.streak} / 2 次</div>`:'')+
+ `<form id="entry" class="row entry" style="width:100%"><input id="ans" aria-label="英文答案" lang="en" autocorrect="off" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="60" enterkeyhint="done" placeholder="在这里写英文"><button class="primary" type="submit">提交 ↵</button></form>
+ <div class="row center wrap"><span class="muted">${w.k==='单词'?'用英文键盘拼写':'词与词之间要留空格'}</span><button class="text" onclick="judge(true)">想不起来，学一学</button></div>`;
+ $('entry').onsubmit=e=>{e.preventDefault();judge(false)};$('ans').focus({preventScroll:true})
+}
+function judge(help){
+ let t=db.trip;if(t.phase!=='ask')return;
+ let id=t.q[0],w=get(id),r=R(id),raw=$('ans').value.trim();
+ if(!help&&!clean(raw)){ $('audio').textContent='先试着写一写，也可以点「学一学」。';$('ans').focus();return }
+ if(help||clean(raw)!==clean(w.en)){
+  miss(id);if(!t.bad.includes(id))t.bad.push(id);
+  t.phase='miss';t.attempt=help?'':raw;save();return repair(w)
+ }
+ let more=r.weak&&r.streak===0;
+ if(more)r.streak=1;
+ else db.records[id]={ok:true,due:r.weak?Date.now()+86400000:(r.due>Date.now()?r.due:null)};
+ t.q.shift();if(more)requeue(t,id);else t.phase='ask';
+ if(!t.q.length)return finish(w);
+ save();document.querySelectorAll('use[href="#star"]').forEach((el,i)=>el.setAttribute('fill',(i+1)/8<=1-t.q.length/t.total?'#ffd260':'#edfbd8'));
+ $('boat').style.transform='translate('+(113+570*(1-t.q.length/t.total))+'px,225px)';
+ $('action').innerHTML=`<div class="note correct"><b>${more?'★ 第一次拼对了！再独立写对一次就过关。':'★ 拼对了！小船前进一站。'}</b><div class="answer">${w.en}</div></div><div><button id="next" class="primary" onclick="render()">继续 →</button></div>`;
+ $('next').focus({preventScroll:true})
+}
+function requeue(t,id){
+ t.phase=t.q.length?'ask':'gap';
+ t.q.splice(Math.min(3,t.q.length),0,id)
+}
+function repair(w){
+ let t=db.trip, attempt=t.attempt, target=clean(w.en), got=clean(attempt);
+ let i=0,j=0;
+ while(i<Math.min(target.length,got.length)&&target[i]===got[i])i++;
+ while(i+j<Math.min(target.length,got.length)&&target.at(-j-1)===got.at(-j-1))j++;
+ if(i+j===target.length&&got.length>target.length)i=Math.max(0,i-1);
+ let end=Math.max(i+1,target.length-j);
+ let shown=w.en.slice(0,i)+'<mark>'+w.en.slice(i,end)+'</mark>'+w.en.slice(end);
+ $('action').innerHTML=`<div class="note">${attempt?'你写的是 <b style="overflow-wrap:anywhere">'+escapeText(attempt)+'</b>　·　看看正确拼法':'先读一遍，再试着拼出来'}<div class="answer">${shown}</div></div>
+ <div><b id="tip">依次点字母，拼出上面的英文</b><div id="spelled"></div><div class="tiles" id="tiles"></div></div>
+ <small>这次练习不计分，稍后会再考你。</small>`;
+ let letters=target.replaceAll(' ',''),pos=0, chars=shuffle([...letters]);
+ if(chars.join('')===letters)chars.push(chars.shift());
+ chars.forEach(ch=>{
+ let b=document.createElement('button');b.textContent=ch;
+ b.onclick=()=>{
+ if(ch!==letters[pos]){b.classList.add('oops');$('tip').textContent='再看看，下一个是 '+letters[pos];setTimeout(()=>b.classList.remove('oops'),380);return}
+ b.disabled=true;pos++;$('tip').textContent='拼得不错，接着来！';
+ let n=0,k=0;while(k<target.length&&n<pos){if(target[k++]!==' ')n++}
+ $('spelled').textContent=target.slice(0,k);
+ if(pos===letters.length){
+ $('tip').textContent='拼好了！记住它的样子。';
+ $('tiles').innerHTML='<button class="primary" id="continue" style="font:inherit;padding:9px 23px">记住了，继续 →</button>';
+ $('continue').onclick=()=>{let id=t.q.shift();requeue(t,id);delete t.attempt;save();render()};
+ $('continue').focus({preventScroll:true})
+ }
+ };$('tiles').appendChild(b)
+ })
+}
+function gap(){
+ const count=2+Math.floor(Math.random()*5);
+ $('quiz').innerHTML=`<div class="stack"><h2>海面上有几颗星星？</h2><p>数一数金色的星星，再试一次刚才的词。</p><div class="stars">${shuffle(Array.from({length:8},(_,i)=>i<count?'<span>★</span>':'<span class="shell">◆</span>')).join('')}</div><div class="row wrap center">${[2,3,4,5,6].map(n=>'<button onclick="countStars('+n+','+count+')">'+n+'</button>').join('')}</div><small id="hint">蓝色的宝石不算哦。</small></div>`
+}
+function countStars(n,count){if(n!==count){$('hint').textContent='再数一次，只数金色的星星。';return}db.trip.phase='ask';save();render()}
+function finish(last){
+ let t=db.trip;db.trip=null;db.trips++;save();
+ page(sea(1)+`<section class="panel stack" style="text-align:center"><h2>灯塔亮啦！</h2><div><span class="small">最后一题也拼对了 · ${last.cn}</span><div class="answer">${last.en}</div></div><p>这轮掌握了 <b>${t.total}</b> 项，累计点亮灯塔 <b>${db.trips}</b> 次。</p>
+ ${t.bad.length||['隔天复测','纸上错题','错词复习','单词特训'].includes(t.name)?'<div class="note correct">这一轮的复习完成了！'+(learned().some(w=>R(w.id).due)?'过 24 小时再来复测吧。':'')+'</div>':''}
+ <div class="row center wrap"><button onclick="home()">回港选题</button>${wrong().length?'<button class="gold" onclick="book()">还有 '+wrong().length+' 项待复习</button>':''}<button class="primary" onclick="start()">再来一轮 →</button></div></section>`,true);
+ for(let i=0;i<26;i++){let e=document.createElement('span');e.textContent=i%3?'★':'●';e.className='confetti';e.style.cssText='left:'+Math.random()*95+'%;color:'+['#f3ad21','#07857d','#ff8054'][i%3]+';animation-delay:'+Math.random()*.6+'s';document.body.append(e);setTimeout(()=>e.remove(),2400)}
+}
+home()
+</script></body></html>

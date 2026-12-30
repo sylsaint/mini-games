@@ -1,4 +1,5 @@
 <script>import './learning.css';
+import Button from '@yoyo/ui/button';
 import RecordJournal from './RecordJournal.svelte';</script>
 <svelte:head><title>英语 · 悠悠的学习之旅</title></svelte:head>
 
@@ -19,14 +20,13 @@ import RecordJournal from './RecordJournal.svelte';</script>
             <p>在熟悉的生活中，发现新的语言。</p>
           </div>
         </section>
-        <section class="empty-intro">
-          <span aria-hidden="true">Aa</span>
+        <section class="featured">
           <div>
-            <h2>这个世界，等你的第一份发现。</h2>
-            <p>
-              目前还没有英语考试分析或专属练习。先记录考试与疑问，之后可根据真实题目添加复盘和巩固内容。
-            </p>
+            <p class="eyebrow">四年级上册 · 沪教版（深圳）</p>
+            <h2>小熊点灯船</h2>
+            <p>陪小熊拼单词、点亮灯塔。可以按单元练习，也可以把纸上的错题号带上船。</p>
           </div>
+          <Button href="/games/bear-spelling/" data-sveltekit-reload>开始默写 →</Button>
         </section>
         <RecordJournal subject="english" />
       </main>

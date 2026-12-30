@@ -1,0 +1,10 @@
+{
+  "id": "bear-spelling",
+  "name": "小熊点灯船",
+  "description": "看中文拼英语，带小熊驶向灯塔。四年级上册 8 个单元，写错的词会回到航程里，连对两次就过关。",
+  "entry": "index.html",
+  "cover": "cover.svg",
+  "published": true,
+  "tags": ["四上英语", "单词拼写"],
+  "order": 5
+}
